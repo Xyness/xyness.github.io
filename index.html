@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Xyness | Portfolio</title>
-    <meta name="description" content="Portfolio of Xyness, a student in computer science, big data and AI. Security and data tools, and Minecraft plugins used on about 700 servers.">
-    <meta name="theme-color" content="#0c0e14">
+    <meta name="description" content="Portfolio of Xyness, a student in computer science, big data and AI. Security and data tools, and Minecraft plugins used on about 500 servers.">
+    <meta name="theme-color" content="#08080d">
+    <meta name="color-scheme" content="dark">
     <link rel="canonical" href="https://xyness.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Xyness | Portfolio">
-    <meta property="og:description" content="Portfolio of Xyness, a student in computer science, big data and AI. Security and data tools, and Minecraft plugins used on about 700 servers.">
+    <meta property="og:description" content="Portfolio of Xyness, a student in computer science, big data and AI. Security and data tools, and Minecraft plugins used on about 500 servers.">
     <meta property="og:url" content="https://xyness.github.io/">
     <meta property="og:image" content="https://xyness.github.io/og.png">
     <meta property="og:image:width" content="1200">
@@ -19,7 +20,7 @@
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/oxanium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <script>
         (function () {
@@ -48,9 +49,9 @@
         }
 
         @font-face {
-            font-family: 'Space Grotesk';
-            src: url(fonts/space-grotesk.woff2) format('woff2');
-            font-weight: 300 700;
+            font-family: 'Oxanium';
+            src: url(fonts/oxanium.woff2) format('woff2');
+            font-weight: 500 800;
             font-display: swap;
         }
 
@@ -67,49 +68,57 @@
             box-sizing: border-box;
         }
 
+        /* The night and violet of celestis.dev and prism.celestis.dev, with their type: Oxanium for
+           the titles, Inter for the text, JetBrains Mono for the tools a project is made with. */
         :root {
-            --bg: #0c0e14;
-            --bg-elev: #10131b;
-            --surface: rgba(228, 231, 242, 0.03);
-            --surface-hover: rgba(228, 231, 242, 0.055);
-            --line: rgba(228, 231, 242, 0.09);
-            --line-strong: rgba(228, 231, 242, 0.2);
-            --text: #e3e5ec;
-            --text-2: #9296a5;
-            --text-3: #7b7f8d;
-            --accent: #7e8de0;
-            --accent-strong: #9aa7ed;
-            --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-            --ease: cubic-bezier(0.2, 0, 0, 1);
-            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-            --dur-fast: 180ms;
-            --dur: 280ms;
-            --radius-sm: 8px;
-            --max: 1000px;
-            --gutter: 40px;
+            --bg: #08080d;
+            --bg-subtle: #0d0d15;
+            --surface: #12121b;
+            --surface-2: #191925;
+            --line: #23233a;
+            --line-2: #32324c;
+            --text: #ecebf5;
+            --text-2: #a3a1b8;
+            --text-3: #83819b;
+            --accent: #a17bff;
+            --cta: #7b2ff7;
+            --cta-hi: #8c4bff;
+            --open: #2fe0b5;
+            --font-display: 'Oxanium', 'Inter', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+            --smooth: cubic-bezier(0.2, 0, 0, 1);
+            --header: 3.5rem;
+            --gutter: 1.5rem;
             color-scheme: dark;
         }
 
         html {
-            font-size: clamp(1rem, 0.9rem + 0.12vw, 1.1rem);
             scroll-behavior: smooth;
-            scroll-padding-top: 88px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--line-strong) transparent;
+            scroll-padding-top: calc(var(--header) + 1.5rem);
+            scrollbar-color: var(--line-2) transparent;
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: var(--font-body);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
             min-height: 100vh;
-            overflow-x: hidden;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--text);
+            background: var(--bg);
+            overflow-x: clip;
             -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
         }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            letter-spacing: -0.01em;
+            text-wrap: balance;
+        }
+
+        p, li, dd { text-wrap: pretty; }
 
         .is-translating body > * { visibility: hidden; }
 
@@ -118,8 +127,17 @@
             color: var(--bg);
         }
 
-        a { color: inherit; }
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
         svg { display: block; }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
 
         :focus-visible {
             outline: 2px solid var(--accent);
@@ -129,13 +147,20 @@
 
         ::view-transition-old(root),
         ::view-transition-new(root) {
-            animation-duration: 350ms;
-            animation-timing-function: var(--ease);
+            animation-duration: 300ms;
+            animation-timing-function: var(--smooth);
+        }
+
+        .sprite {
+            position: absolute;
+            width: 0;
+            height: 0;
+            overflow: hidden;
         }
 
         .container {
             width: 100%;
-            max-width: var(--max);
+            max-width: 72rem;
             margin: 0 auto;
             padding-left: max(var(--gutter), env(safe-area-inset-left));
             padding-right: max(var(--gutter), env(safe-area-inset-right));
@@ -143,51 +168,59 @@
 
         .skip-link {
             position: fixed;
-            top: 12px;
-            left: 12px;
+            top: 0.75rem;
+            left: 0.75rem;
             z-index: 200;
-            padding: 10px 14px;
+            padding: 0.6rem 0.9rem;
             font-size: 0.875rem;
             color: var(--text);
-            background: var(--bg-elev);
-            border: 1px solid var(--line-strong);
-            border-radius: var(--radius-sm);
-            text-decoration: none;
+            background: var(--surface);
+            border-radius: 0.6rem;
+            box-shadow: inset 0 0 0 1px var(--line-2);
             transform: translateY(-160%);
-            transition: transform var(--dur) var(--ease);
+            transition: transform 0.25s var(--smooth);
         }
 
         .skip-link:focus { transform: none; }
 
+        /* a link inside a sentence */
+        .text-link {
+            position: relative;
+            z-index: 1;
+            color: var(--text);
+            text-decoration: underline;
+            text-decoration-color: var(--line-2);
+            text-underline-offset: 4px;
+            transition: text-decoration-color 0.2s, color 0.2s;
+        }
+
+        .text-link:hover { text-decoration-color: var(--mark, var(--accent)); }
+
+        /* --- the header ------------------------------------------------------ */
+
         .nav {
-            position: fixed;
+            position: sticky;
             top: 0;
-            left: 0;
-            right: 0;
             z-index: 100;
+            height: var(--header);
+            background: var(--bg);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-inner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            padding: 20px max(var(--gutter), env(safe-area-inset-right)) 20px max(var(--gutter), env(safe-area-inset-left));
-            background: var(--bg);
-            border-bottom: 1px solid transparent;
-            transition: padding var(--dur) var(--ease), border-color var(--dur) var(--ease);
-        }
-
-        .nav.is-scrolled {
-            padding-block: 12px;
-            border-bottom-color: var(--line);
+            gap: 1rem;
+            height: 100%;
         }
 
         .nav-logo {
             font-family: var(--font-display);
-            font-size: 1.0625rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
             color: var(--text);
-            transition: color var(--dur-fast) var(--ease);
+            transition: color 0.2s;
         }
 
         .nav-logo:hover { color: var(--accent); }
@@ -195,89 +228,81 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 0.75rem;
         }
 
         .nav-links {
             display: flex;
-            gap: 2px;
+            gap: 0.15rem;
         }
 
         .nav-links a {
-            position: relative;
+            padding: 0.4rem 0.75rem;
             font-size: 0.875rem;
             color: var(--text-2);
-            text-decoration: none;
-            padding: 8px 12px;
-            border-radius: 6px;
-            transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+            text-decoration: underline 2px transparent;
+            text-underline-offset: 8px;
+            transition: color 0.2s, text-decoration-color 0.2s;
         }
 
-        .nav-links a:hover {
-            color: var(--text);
-            background: var(--surface-hover);
-        }
+        .nav-links a:hover { color: var(--text); }
 
         .nav-links a.is-active {
             color: var(--text);
-            text-decoration: underline;
             text-decoration-color: var(--accent);
-            text-underline-offset: 6px;
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .lang-switch {
             display: flex;
-            height: 36px;
+            align-items: center;
+            gap: 0.1rem;
+            height: 2.25rem;
+            padding: 0 0.2rem;
+            border-radius: 0.6rem;
+            box-shadow: inset 0 0 0 1px var(--line-2);
         }
 
         .lang-btn {
-            font-family: var(--font-mono);
-            font-size: 0.6875rem;
-            letter-spacing: 0.05em;
-            padding: 0 10px;
+            height: 1.75rem;
+            padding: 0 0.5rem;
+            font: 600 0.75rem/1 var(--font-body);
+            color: var(--text-3);
             background: none;
             border: 0;
-            color: var(--text-3);
+            border-radius: 0.4rem;
             cursor: pointer;
-            transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+            transition: color 0.2s, background-color 0.2s;
         }
 
         .lang-btn:hover { color: var(--text); }
 
         .lang-btn.is-active {
             color: var(--text);
-            text-decoration: underline;
-            text-decoration-color: var(--accent);
-            text-underline-offset: 5px;
+            background: var(--surface-2);
         }
 
         .icon-btn {
-            width: 36px;
-            height: 36px;
             display: grid;
             place-items: center;
-            border: 1px solid var(--line);
-            border-radius: 7px;
-            background: none;
+            width: 2.25rem;
+            height: 2.25rem;
             color: var(--text-2);
+            background: none;
+            border: 0;
+            border-radius: 0.6rem;
+            box-shadow: inset 0 0 0 1px var(--line-2);
             cursor: pointer;
-            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+            transition: color 0.2s, background-color 0.2s;
         }
 
         .icon-btn:hover {
             color: var(--text);
-            border-color: var(--line-strong);
+            background: var(--surface);
         }
 
         .icon-btn svg {
-            width: 16px;
-            height: 16px;
+            width: 1rem;
+            height: 1rem;
         }
 
         .menu-btn { display: none; }
@@ -285,173 +310,221 @@
         .nav.is-open .menu-btn .icon-menu { display: none; }
         .nav.is-open .menu-btn .icon-close { display: block; }
 
-        .hero {
-            position: relative;
-            min-height: clamp(560px, 92vh, 880px);
-            min-height: clamp(560px, 92svh, 880px);
-            display: flex;
-            align-items: center;
-            padding: 140px 0 96px;
-            overflow: hidden;
-        }
-
-        .hero h1 {
-            font-family: var(--font-display);
-            font-weight: 500;
-            font-size: clamp(2.125rem, 6vw, 4.25rem);
-            line-height: 1.05;
-            letter-spacing: -0.035em;
-            max-width: 17ch;
-            text-wrap: balance;
-            margin-bottom: 32px;
-        }
-
-        .lede {
-            font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-            line-height: 1.65;
-            color: var(--text-2);
-            max-width: 56ch;
-            margin-bottom: 40px;
-            text-wrap: pretty;
-        }
+        /* --- buttons ---------------------------------------------------------- */
 
         .actions {
             display: flex;
-            gap: 12px;
             flex-wrap: wrap;
+            gap: 0.75rem;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            min-height: 44px;
-            padding: 0 20px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            border: 1px solid transparent;
-            transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+            justify-content: center;
+            gap: 0.5rem;
+            height: 3rem;
+            padding: 0 1.4rem;
+            border-radius: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 650;
+            white-space: nowrap;
+            color: #ffffff;
+            background: var(--cta);
+            transition: transform 0.25s var(--smooth), background-color 0.2s, color 0.2s;
         }
 
-        .btn-primary {
-            background: var(--accent);
-            color: var(--bg);
-            border-color: var(--accent);
+        .btn:hover {
+            transform: translateY(-1px);
+            background: var(--cta-hi);
         }
 
-        .btn-primary:hover {
-            background: var(--accent-strong);
-            border-color: var(--accent-strong);
-        }
+        .btn:active { transform: scale(0.98); }
 
-        .btn-ghost {
-            color: var(--text-2);
-            border-color: var(--line);
-        }
-
-        .btn-ghost:hover {
+        .btn-quiet {
             color: var(--text);
-            border-color: var(--line-strong);
-            background: var(--surface);
+            background: transparent;
+            box-shadow: inset 0 0 0 1px var(--line-2);
         }
 
-        .section { padding: 112px 0; }
+        .btn-quiet:hover { background: var(--surface); }
 
-        .rule {
-            flex: 1;
-            height: 1px;
-            background: var(--line);
+        /* --- the first screen: who I am, and the projects as blocks -------------- */
+
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: calc(100vh - var(--header));
+            min-height: calc(100svh - var(--header));
+            padding: 3rem 0 4rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 2rem 3rem;
+        }
+
+        .hero-copy {
+            display: grid;
+            justify-items: start;
+            gap: 1.5rem;
+        }
+
+        .hero h1 {
+            max-width: 17ch;
+            font-size: clamp(2.4rem, 4.4vw, 3.75rem);
+            font-weight: 800;
+            line-height: 1.02;
+        }
+
+        /* the name on a line of its own, the rest balanced under it */
+        .hero h1 .line { display: block; }
+
+        .lede {
+            max-width: 36rem;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text-2);
+        }
+
+        .hero .actions { margin-top: 0.5rem; }
+
+        /* Six projects round the X, in isometric view and flat colours, as the plugins on
+           celestis.dev. Each block leads to its project further down; the line under them names
+           the one under the pointer. They drop into place once, as the page opens. */
+        .blocks-wrap {
+            display: grid;
+            justify-items: center;
+            gap: 0.5rem;
+        }
+
+        .blocks {
+            width: min(30rem, 100%);
+            height: auto;
+            overflow: visible;
+        }
+
+        .blocks-caption {
+            min-height: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-3);
+            text-align: center;
+        }
+
+        .blocks-caption b {
+            font-weight: 600;
+            color: var(--mark, var(--text));
+        }
+
+        .block-drop {
+            animation: block-drop 0.75s var(--smooth) both;
+            animation-delay: var(--delay);
+        }
+
+        .block-lift { transition: transform 0.35s var(--smooth); }
+
+        .block-cube a {
+            cursor: pointer;
+            outline: none;
+        }
+
+        .block-cube a:hover .block-lift,
+        .block-cube a:focus-visible .block-lift { transform: translateY(-7px); }
+
+        .iso-face {
+            stroke: rgba(255, 255, 255, 0.2);
+            stroke-width: 1;
+            stroke-linejoin: round;
+        }
+
+        .iso-top { fill: var(--c); }
+        .iso-left { fill: color-mix(in srgb, var(--c) 50%, #12121b); }
+        .iso-right { fill: color-mix(in srgb, var(--c) 28%, #0d0d15); }
+        .iso-icon { color: rgba(8, 8, 13, 0.82); }
+
+        .block-cube a:focus-visible .iso-top {
+            stroke: #ffffff;
+            stroke-width: 2;
+        }
+
+        @keyframes block-drop {
+            from {
+                opacity: 0;
+                transform: translateY(-46px);
+            }
+        }
+
+        /* --- sections --------------------------------------------------------- */
+
+        .section { padding-top: 6.5rem; }
+
+        .section-head {
+            display: grid;
+            gap: 0.9rem;
+            max-width: 40rem;
+            margin-bottom: 2.5rem;
         }
 
         .section-title {
-            font-family: var(--font-display);
-            font-weight: 500;
-            font-size: clamp(1.75rem, 4vw, 2.75rem);
-            line-height: 1.1;
-            letter-spacing: -0.025em;
-            margin-bottom: 48px;
-            text-wrap: balance;
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-weight: 780;
+            line-height: 1.05;
         }
 
-        .section-intro {
+        .section-text {
+            font-size: 1.05rem;
+            line-height: 1.65;
             color: var(--text-2);
-            font-size: 1.03125rem;
-            line-height: 1.7;
-            max-width: 58ch;
-            margin: -24px 0 40px;
-            text-wrap: pretty;
         }
 
         .about {
             display: grid;
-            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-            gap: 64px;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
             align-items: start;
+            gap: 2.5rem 4rem;
+        }
+
+        .prose {
+            display: grid;
+            gap: 1.1rem;
         }
 
         .prose p {
-            color: var(--text-2);
-            font-size: 1.03125rem;
-            line-height: 1.75;
             max-width: 62ch;
-            text-wrap: pretty;
-        }
-
-        .prose p + p { margin-top: 18px; }
-
-        .prose strong {
-            color: var(--text);
-            font-weight: 500;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-2);
         }
 
         .facts div {
             display: grid;
-            grid-template-columns: 7rem 1fr;
-            gap: 16px;
+            grid-template-columns: 8rem minmax(0, 1fr);
             align-items: baseline;
-            padding: 14px 0;
+            gap: 1rem;
+            padding: 0.9rem 0;
             border-top: 1px solid var(--line);
         }
 
         .facts div:last-child { border-bottom: 1px solid var(--line); }
 
         .facts dt {
-            font-family: var(--font-mono);
-            font-size: 0.71875rem;
-            letter-spacing: 0.05em;
+            font-size: 0.875rem;
             color: var(--text-3);
         }
 
-        .facts dd {
-            font-size: 0.90625rem;
-            color: var(--text);
-        }
+        .facts dd { font-size: 0.95rem; }
 
-        .facts a,
-        .lede a {
-            text-decoration: none;
-            border-bottom: 1px solid var(--line-strong);
-            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-        }
-
-        .lede a { color: var(--text); }
-
-        .facts a:hover,
-        .lede a:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
+        /* what I work with: a kind of tool a line, and where to see it */
         .stack { list-style: none; }
 
         .stack li {
             display: grid;
-            grid-template-columns: 180px minmax(0, 1fr) auto;
-            gap: 24px;
+            grid-template-columns: 12rem minmax(0, 1fr) auto;
             align-items: baseline;
-            padding: 18px 0;
+            gap: 0.3rem 1.5rem;
+            padding: 1.25rem 0;
             border-top: 1px solid var(--line);
         }
 
@@ -459,312 +532,247 @@
 
         .stack-label {
             font-family: var(--font-display);
-            font-weight: 500;
-            font-size: 1rem;
-            letter-spacing: -0.01em;
+            font-size: 1.1rem;
+            font-weight: 700;
         }
 
         .stack-items {
-            font-size: 0.96875rem;
-            line-height: 1.6;
+            font-size: 0.95rem;
             color: var(--text-2);
         }
 
         .stack-proof {
-            font-family: var(--font-mono);
-            font-size: 0.71875rem;
-            letter-spacing: 0.04em;
+            font-size: 0.875rem;
             color: var(--text-3);
             white-space: nowrap;
         }
 
-        .stack-proof a {
-            color: var(--text-2);
-            text-decoration: none;
-            border-bottom: 1px solid var(--line-strong);
-            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-        }
-
-        .stack-proof a:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .projects { border-top: 1px solid var(--line); }
-
+        /* the projects: a screenshot and what the project does, a line over each */
         .project {
             position: relative;
             display: grid;
-            grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-            gap: 32px;
+            grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
             align-items: start;
-            padding: 28px 0;
-            border-bottom: 1px solid var(--line);
+            gap: 1.25rem 2.5rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--line);
         }
 
-        .project:has(.project-title a:focus-visible) {
-            outline: 2px solid var(--accent);
-            outline-offset: 3px;
-        }
+        .project:last-child { border-bottom: 1px solid var(--line); }
 
         .project-shot {
-            display: block;
             width: 100%;
             height: auto;
             aspect-ratio: 16 / 10;
             object-fit: cover;
             object-position: top;
             border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            transition: border-color var(--dur) var(--ease);
+            border-radius: 0.75rem;
+            transition: border-color 0.2s;
         }
 
-        .project:hover .project-shot { border-color: var(--line-strong); }
+        .project:hover .project-shot { border-color: color-mix(in srgb, var(--mark) 55%, var(--line)); }
+
+        .project-title,
+        .plugin-title {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.15rem 0.75rem;
+            font-weight: 760;
+            line-height: 1.2;
+        }
 
         .project-title {
-            font-family: var(--font-display);
-            font-weight: 500;
-            font-size: 1.3125rem;
-            letter-spacing: -0.015em;
-            line-height: 1.2;
-            margin-bottom: 10px;
+            margin-bottom: 0.6rem;
+            font-size: 1.45rem;
         }
 
-        .project-title a {
-            text-decoration: none;
-            outline: none;
-            transition: color var(--dur-fast) var(--ease);
-        }
-
-        .project-title a::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-        }
-
-        .project:hover .project-title a { color: var(--accent); }
-
-        .project-desc {
-            color: var(--text-2);
-            font-size: 0.9375rem;
-            line-height: 1.7;
-            margin-bottom: 14px;
-            text-wrap: pretty;
-        }
-
-        .project .stat { margin-bottom: 8px; }
-
-        .tech {
-            font-family: var(--font-mono);
-            font-size: 0.71875rem;
-            letter-spacing: 0.02em;
-            color: var(--text-3);
-        }
-
-        .project-live {
-            position: relative;
-            z-index: 1;
-            display: inline-block;
-            margin-top: 12px;
-            font-size: 0.875rem;
-            color: var(--text);
-            text-decoration: none;
-            border-bottom: 1px solid var(--line-strong);
-            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-        }
-
-        .project-live:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .more { margin-top: 24px; }
-
-        .more a {
-            font-size: 0.875rem;
-            color: var(--text-2);
-            text-decoration: none;
-            border-bottom: 1px solid var(--line-strong);
-            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-        }
-
-        .more a:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .minecraft { margin-top: 72px; }
-
-        .sub-head {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 12px;
-        }
-
-        .sub-head h3 {
-            font-family: var(--font-display);
-            font-weight: 500;
-            font-size: 1.375rem;
-            letter-spacing: -0.02em;
-        }
-
-        .sub-intro {
-            color: var(--text-2);
-            font-size: 0.96875rem;
-            line-height: 1.7;
-            max-width: 60ch;
-            margin-bottom: 28px;
-            text-wrap: pretty;
-        }
-
-        .plugins {
-            list-style: none;
-            border-top: 1px solid var(--line);
-        }
-
-        .plugin { border-bottom: 1px solid var(--line); }
-
-        .plugin-row {
-            position: relative;
-            display: grid;
-            grid-template-columns: 200px minmax(0, 1fr);
-            gap: 24px;
-            align-items: start;
-            padding: 18px 12px;
-            margin-inline: -12px;
-            border-radius: var(--radius-sm);
-            transition: background var(--dur-fast) var(--ease);
-        }
-
-        .plugin-row:hover { background: var(--surface-hover); }
-
-        .plugin-row:has(.plugin-link:focus-visible) {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-        }
-
-        .plugin-name {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 6px;
-            font-family: var(--font-display);
-            font-weight: 500;
-            font-size: 1rem;
-            letter-spacing: -0.01em;
-            line-height: 1.4;
-        }
-
+        .project-title a,
         .plugin-link {
-            text-decoration: none;
             outline: none;
+            transition: color 0.2s;
         }
 
+        /* the whole line opens the project; the links inside it sit above */
+        .project-title a::after,
         .plugin-link::after {
             content: "";
             position: absolute;
             inset: 0;
         }
 
-        .plugin-desc {
-            font-size: 0.90625rem;
-            line-height: 1.65;
-            color: var(--text-2);
-            text-wrap: pretty;
+        .project:has(.project-title a:focus-visible),
+        .plugin:has(.plugin-link:focus-visible) {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+            border-radius: 0.5rem;
         }
 
-        .plugin-body {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        .project:hover .project-title a,
+        .plugin:hover .plugin-link { color: var(--mark); }
+
+        .kind {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: var(--mark);
+        }
+
+        .project-desc {
+            max-width: 60ch;
+            margin-bottom: 0.9rem;
+            font-size: 0.975rem;
+            line-height: 1.65;
+            color: var(--text-2);
         }
 
         .stat {
-            font-family: var(--font-mono);
-            font-size: 0.71875rem;
-            letter-spacing: 0.04em;
-            color: var(--accent);
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            color: var(--text);
         }
 
-        .stat a {
-            position: relative;
-            z-index: 1;
-            text-decoration: none;
-            border-bottom: 1px solid var(--line-strong);
-            transition: border-color var(--dur-fast) var(--ease);
-        }
-
-        .stat a:hover { border-color: currentColor; }
-
-        .badge {
+        .tech {
             font-family: var(--font-mono);
-            font-size: 0.65625rem;
-            font-weight: 400;
-            letter-spacing: 0.05em;
+            font-size: 0.8rem;
             color: var(--text-3);
         }
 
-        .contact-desc {
+        .project-live {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .minecraft { margin-top: 5rem; }
+
+        .sub-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 760;
+            line-height: 1.1;
+        }
+
+        .sub-intro {
+            max-width: 40rem;
+            margin: 0.8rem 0 2rem;
+            font-size: 1rem;
             color: var(--text-2);
-            font-size: 1.0625rem;
-            line-height: 1.7;
-            max-width: 56ch;
-            margin: -20px 0 36px;
-            text-wrap: pretty;
         }
 
-        .contact-links {
-            display: flex;
-            gap: 12px 32px;
-            flex-wrap: wrap;
-            font-size: 1.0625rem;
+        /* the Minecraft work, as the plugin list on celestis.dev: a mark, a name and what it is,
+           a line about it, and whether its source is open */
+        .plugins { list-style: none; }
+
+        .plugin {
+            position: relative;
+            display: grid;
+            grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+            align-items: start;
+            gap: 0.4rem 1.25rem;
+            padding: 1.25rem 0;
+            border-top: 1px solid var(--line);
         }
 
-        .contact-link {
-            padding: 6px 0;
-            text-decoration: none;
-            border-bottom: 1px solid var(--line-strong);
-            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+        .plugin:last-child { border-bottom: 1px solid var(--line); }
+
+        .mark-tile {
+            display: grid;
+            place-items: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 0.9rem;
+            color: var(--mark);
+            background: color-mix(in srgb, var(--mark) 14%, transparent);
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mark) 34%, transparent);
         }
 
-        .contact-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
+        .mark-tile svg {
+            width: 1.25rem;
+            height: 1.25rem;
         }
 
-        footer { border-top: 1px solid var(--line); }
+        .plugin-title { font-size: 1.2rem; }
+
+        .plugin-desc {
+            max-width: 62ch;
+            margin-top: 0.35rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-2);
+        }
+
+        .plugin-stat {
+            margin-top: 0.45rem;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .licence {
+            padding-top: 0.2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-3);
+            white-space: nowrap;
+        }
+
+        .licence.open { color: var(--open); }
+
+        .more {
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .contact { padding-bottom: 7rem; }
+
+        footer {
+            background: var(--bg-subtle);
+            border-top: 1px solid var(--line);
+        }
 
         footer .container {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
-            padding-block: 28px;
-            font-size: 0.8125rem;
+            gap: 1rem;
+            padding-block: 1.75rem;
+            font-size: 0.875rem;
             color: var(--text-3);
         }
 
         footer .name {
             font-family: var(--font-display);
-            font-weight: 500;
+            font-weight: 700;
             color: var(--text-2);
         }
 
-        footer a {
-            text-decoration: none;
-            transition: color var(--dur-fast) var(--ease);
-        }
-
+        footer a { transition: color 0.2s; }
         footer a:hover { color: var(--text); }
 
-        @media (max-width: 900px) {
-            :root { --gutter: 28px; }
-            .section { padding: 84px 0; }
-            .about { grid-template-columns: 1fr; gap: 40px; }
-            .project { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; }
-            .stack li { grid-template-columns: 140px minmax(0, 1fr) auto; }
-            .minecraft { margin-top: 56px; }
+        /* --- smaller screens --------------------------------------------------- */
+
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: center;
+                gap: 0.75rem;
+                text-align: center;
+            }
+
+            .hero-copy { justify-items: center; }
+            .hero .actions { justify-content: center; }
+            .blocks-wrap { order: -1; }
+
+            .blocks {
+                width: min(24rem, 86vw);
+                max-height: 36vh;
+                max-height: 36svh;
+            }
+
+            .about { grid-template-columns: minmax(0, 1fr); }
+            .project { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
         }
 
         @media (max-width: 720px) {
@@ -776,14 +784,14 @@
                 left: 0;
                 right: 0;
                 flex-direction: column;
-                gap: 2px;
-                padding: 10px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
-                background: var(--bg-elev);
+                gap: 0;
+                padding: 0.5rem max(var(--gutter), env(safe-area-inset-right)) 0.9rem max(var(--gutter), env(safe-area-inset-left));
+                background: var(--bg);
                 border-bottom: 1px solid var(--line);
                 opacity: 0;
                 visibility: hidden;
-                transform: translateY(-8px);
-                transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease-out), visibility 0s linear var(--dur);
+                transform: translateY(-6px);
+                transition: opacity 0.25s var(--smooth), transform 0.25s var(--smooth), visibility 0s linear 0.25s;
             }
 
             .nav.is-open .nav-links {
@@ -794,62 +802,60 @@
             }
 
             .nav-links a {
-                padding: 12px;
-                font-size: 0.9375rem;
+                padding: 0.75rem 0;
+                font-size: 1rem;
             }
 
-            .nav-links a.is-active { color: var(--accent); }
+            .blocks-caption { display: none; }
+            .section { padding-top: 5rem; }
+            .project { grid-template-columns: minmax(0, 1fr); }
 
-            .project { grid-template-columns: 1fr; gap: 18px; }
-            .stack li { grid-template-columns: 1fr; gap: 6px; }
-            .plugin-row { grid-template-columns: 1fr; gap: 6px; }
-            .plugin-name { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
+            .stack li {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.3rem;
+            }
+
+            .plugin { grid-template-columns: 2.5rem minmax(0, 1fr); }
+
+            .licence {
+                grid-column: 2;
+                padding-top: 0;
+            }
+
+            .mark-tile {
+                width: 2.5rem;
+                height: 2.5rem;
+                border-radius: 0.8rem;
+            }
         }
 
         @media (max-width: 480px) {
-            :root { --gutter: 20px; }
-            .section { padding: 64px 0; }
-            .hero { padding-top: 120px; }
-            .section-title { margin-bottom: 36px; }
-            .section-intro { margin-top: -14px; }
-            .actions { flex-direction: column; align-items: stretch; }
-            .btn { justify-content: center; }
-            .facts div { grid-template-columns: 6.5rem 1fr; }
-            footer .container { flex-direction: column; align-items: flex-start; gap: 6px; }
-        }
+            :root { --gutter: 1rem; }
+            .hero { padding: 2rem 0 3rem; }
+            .lede { font-size: 1.05rem; }
+            .facts div { grid-template-columns: 6.5rem minmax(0, 1fr); }
 
-        @media (min-width: 1600px) {
-            :root { --max: 1100px; }
-        }
-
-        @media (max-height: 640px) {
-            .hero {
-                min-height: auto;
-                padding: 120px 0 72px;
+            footer .container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
             }
         }
 
         @media print {
             :root {
                 --bg: #ffffff;
-                --bg-elev: #ffffff;
+                --bg-subtle: #ffffff;
                 --text: #111111;
                 --text-2: #444444;
                 --text-3: #666666;
                 --line: #dddddd;
-                --line-strong: #bbbbbb;
-                --accent: #3e4bb0;
+                --line-2: #bbbbbb;
             }
 
-            :root {
-                --surface: transparent;
-                --surface-hover: transparent;
-            }
-
-            body { background: #ffffff; }
-            .nav, .skip-link, .actions { display: none; }
-            .hero { min-height: auto; padding: 24px 0 40px; }
-            .section { padding: 40px 0; }
+            .nav, .skip-link, .actions, .blocks-wrap { display: none; }
+            .hero { min-height: auto; padding: 1.5rem 0 2.5rem; }
+            .section { padding-top: 2.5rem; }
             .project, .plugin, .stack li { break-inside: avoid; }
         }
 
@@ -869,16 +875,18 @@
 
     <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
 
+    <!-- icons:start --><svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-activity" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g></symbol><symbol id="i-radar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></g></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol><symbol id="i-orbit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></g></symbol><symbol id="i-gem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3 8 9l4 13 4-13-2.5-6"/><path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z"/><path d="M2 9h20"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></g></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></g></symbol><symbol id="i-shield-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m4.243 5.21 14.39 12.472"/></g></symbol><symbol id="i-gavel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381"/><path d="m16 16 6-6"/><path d="m21.5 10.5-8-8"/><path d="m8 8 6-6"/><path d="m8.5 7.5 8 8"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol><symbol id="i-zap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol><symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></g></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></g></symbol><symbol id="i-prism" viewBox="-4 -4 168 218"><g stroke="#ffffff" stroke-opacity="0.38" stroke-width="2" stroke-linejoin="round"><polygon points="104,0 0,100 54,74" fill="#8b5cf6"/><polygon points="104,0 54,74 126,84" fill="#b49bff"/><polygon points="104,0 126,84 160,92" fill="#7ee3f5"/><polygon points="0,100 54,74 92,118" fill="#7a3cf0"/><polygon points="54,74 126,84 92,118" fill="#6f8cff"/><polygon points="126,84 160,92 92,118" fill="#3cc4f2"/><polygon points="0,100 92,118 66,210" fill="#9a3cf0"/><polygon points="92,118 160,92 66,210" fill="#3d86f6"/></g></symbol></svg><!-- icons:end -->
+
     <header class="nav" id="nav">
-        <a href="#top" class="nav-logo" aria-label="Xyness, back to top" data-i18n-aria="aria.top">Xyness</a>
-        <div class="nav-right">
-            <nav class="nav-links" id="nav-links" aria-label="Sections" data-i18n-aria="aria.nav">
-                <a href="#about" data-i18n="nav.about">about</a>
-                <a href="#stack" data-i18n="nav.stack">stack</a>
-                <a href="#projects" data-i18n="nav.projects">projects</a>
-                <a href="#contact" data-i18n="nav.contact">contact</a>
-            </nav>
-            <div class="nav-actions">
+        <div class="container nav-inner">
+            <a href="#top" class="nav-logo" aria-label="Xyness, back to top" data-i18n-aria="aria.top">Xyness</a>
+            <div class="nav-right">
+                <nav class="nav-links" id="nav-links" aria-label="Sections" data-i18n-aria="aria.nav">
+                    <a href="#about" data-i18n="nav.about">About</a>
+                    <a href="#stack" data-i18n="nav.stack">Stack</a>
+                    <a href="#projects" data-i18n="nav.projects">Projects</a>
+                    <a href="#contact" data-i18n="nav.contact">Contact</a>
+                </nav>
                 <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="aria.lang">
                     <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
                     <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
@@ -897,28 +905,34 @@
 
     <main id="top">
 
-        <section class="hero" id="hero">
-            <div class="container">
-                <h1 data-i18n="hero.title">I'm Xyness. I write tools and Minecraft plugins.</h1>
-                <p class="lede" data-i18n-html="hero.lede">
-                    I'm a student in computer science, big data and AI. Most
-                    of the projects here began as something I needed for a
-                    server I run, and I kept working on them because I use
-                    them. One of my plugins is installed on <a
-                    href="#minecraft">about 700 Minecraft servers</a>.
-                </p>
-                <div class="actions">
-                    <a href="#projects" class="btn btn-primary">
-                        <span data-i18n="hero.cta1">See the projects</span>
-                    </a>
-                    <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Get in touch</a>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1 id="hero-title" data-i18n-html="hero.title"><span class="line">I'm Xyness.</span> I write tools and Minecraft plugins.</h1>
+                    <p class="lede" data-i18n-html="hero.lede">
+                        I'm a student in computer science, big data and AI. Most
+                        of the projects here began as something I needed for a
+                        server I run, and I kept working on them because I use
+                        them. One of my plugins is installed on <a
+                        class="text-link" href="#minecraft">about 500 Minecraft servers</a>.
+                    </p>
+                    <div class="actions">
+                        <a href="#projects" class="btn" data-i18n="hero.cta1">See the projects</a>
+                        <a href="#contact" class="btn btn-quiet" data-i18n="hero.cta2">Get in touch</a>
+                    </div>
+                </div>
+                <div class="blocks-wrap">
+                    <!-- blocks:start --><svg class="blocks" viewBox="-213 -207 425 364" role="group" aria-label="The projects" data-i18n-aria="aria.blocks"><g class="block-cube"><g class="block-drop" style="--delay: 120ms"><a href="#prism" aria-label="Prism, Minecraft server" data-i18n-aria="block.prism" data-mark="#3cc4f2"><g class="block-lift" style="--c: #3cc4f2"><polygon class="iso-face iso-left" points="-43.3,-74.2 -0.0,-49.2 -0.0,-99.2 -43.3,-124.2"/><polygon class="iso-face iso-right" points="43.3,-74.2 -0.0,-49.2 -0.0,-99.2 43.3,-124.2"/><polygon class="iso-face iso-top" points="-0.0,-149.2 43.3,-124.2 -0.0,-99.2 -43.3,-124.2"/><g class="iso-icon" transform="matrix(43.30 25.00 -43.30 25.00 -0.0 -149.2) translate(0.22 0.22) scale(0.56)"><use href="#i-gem" width="1" height="1"/></g></g></a></g></g><g class="block-cube"><g class="block-drop" style="--delay: 190ms"><a href="#gitpulse" aria-label="GitPulse, GitHub profiles" data-i18n-aria="block.gitpulse" data-mark="#4f8dff"><g class="block-lift" style="--c: #4f8dff"><polygon class="iso-face iso-left" points="-154.7,-37.1 -111.4,-12.1 -111.4,-62.1 -154.7,-87.1"/><polygon class="iso-face iso-right" points="-68.1,-37.1 -111.4,-12.1 -111.4,-62.1 -68.1,-87.1"/><polygon class="iso-face iso-top" points="-111.4,-112.1 -68.1,-87.1 -111.4,-62.1 -154.7,-87.1"/><g class="iso-icon" transform="matrix(43.30 25.00 -43.30 25.00 -111.4 -112.1) translate(0.22 0.22) scale(0.56)"><use href="#i-orbit" width="1" height="1"/></g></g></a></g></g><g class="block-cube"><g class="block-drop" style="--delay: 260ms"><a href="#phantom" aria-label="Phantom, attack surface mapping" data-i18n-aria="block.phantom" data-mark="#8f6dff"><g class="block-lift" style="--c: #8f6dff"><polygon class="iso-face iso-left" points="68.1,-37.1 111.4,-12.1 111.4,-62.1 68.1,-87.1"/><polygon class="iso-face iso-right" points="154.7,-37.1 111.4,-12.1 111.4,-62.1 154.7,-87.1"/><polygon class="iso-face iso-top" points="111.4,-112.1 154.7,-87.1 111.4,-62.1 68.1,-87.1"/><g class="iso-icon" transform="matrix(43.30 25.00 -43.30 25.00 111.4 -112.1) translate(0.22 0.22) scale(0.56)"><use href="#i-radar" width="1" height="1"/></g></g></a></g></g><g class="block-cube"><g class="block-drop" style="--delay: 330ms"><a href="#about" aria-label="Xyness, about me" data-i18n-aria="block.about" data-mark="#a17bff"><g class="block-lift" style="--c: #a17bff"><polygon class="iso-face iso-left" points="-52.0,-22.5 0.0,7.5 0.0,-52.5 -52.0,-82.5"/><polygon class="iso-face iso-right" points="52.0,-22.5 0.0,7.5 0.0,-52.5 52.0,-82.5"/><polygon class="iso-face iso-top" points="0.0,-112.5 52.0,-82.5 0.0,-52.5 -52.0,-82.5"/><g class="iso-icon" transform="matrix(51.96 30.00 -51.96 30.00 0.0 -112.5) translate(0.22 0.22) scale(0.56)"><path fill="currentColor" transform="translate(0.0241 1.0000) scale(1.4493)" d="M0.0274 -0.032 0.2398 -0.355 0.0404 -0.658 0.0554 -0.69H0.1978L0.3284 -0.485L0.459 -0.69H0.6013L0.6164 -0.658L0.417 -0.355L0.6294 -0.032L0.6134 0H0.472L0.3284 -0.2242L0.1848 0H0.0433Z"/></g></g></a></g></g><g class="block-cube"><g class="block-drop" style="--delay: 400ms"><a href="#sentinel" aria-label="Sentinel, anomaly detection" data-i18n-aria="block.sentinel" data-mark="#ffb547"><g class="block-lift" style="--c: #ffb547"><polygon class="iso-face iso-left" points="68.1,37.1 111.4,62.1 111.4,12.1 68.1,-12.9"/><polygon class="iso-face iso-right" points="154.7,37.1 111.4,62.1 111.4,12.1 154.7,-12.9"/><polygon class="iso-face iso-top" points="111.4,-37.9 154.7,-12.9 111.4,12.1 68.1,-12.9"/><g class="iso-icon" transform="matrix(43.30 25.00 -43.30 25.00 111.4 -37.9) translate(0.22 0.22) scale(0.56)"><use href="#i-activity" width="1" height="1"/></g></g></a></g></g><g class="block-cube"><g class="block-drop" style="--delay: 470ms"><a href="#sysaudit" aria-label="SysAudit, security audit" data-i18n-aria="block.sysaudit" data-mark="#2fe0b5"><g class="block-lift" style="--c: #2fe0b5"><polygon class="iso-face iso-left" points="-154.7,37.1 -111.4,62.1 -111.4,12.1 -154.7,-12.9"/><polygon class="iso-face iso-right" points="-68.1,37.1 -111.4,62.1 -111.4,12.1 -68.1,-12.9"/><polygon class="iso-face iso-top" points="-111.4,-37.9 -68.1,-12.9 -111.4,12.1 -154.7,-12.9"/><g class="iso-icon" transform="matrix(43.30 25.00 -43.30 25.00 -111.4 -37.9) translate(0.22 0.22) scale(0.56)"><use href="#i-shield-check" width="1" height="1"/></g></g></a></g></g><g class="block-cube"><g class="block-drop" style="--delay: 540ms"><a href="#simpleclaimsystem" aria-label="SimpleClaimSystem, land claims" data-i18n-aria="block.simpleclaimsystem" data-mark="#b26bff"><g class="block-lift" style="--c: #b26bff"><polygon class="iso-face iso-left" points="-43.3,74.2 0.0,99.2 0.0,49.2 -43.3,24.2"/><polygon class="iso-face iso-right" points="43.3,74.2 0.0,99.2 0.0,49.2 43.3,24.2"/><polygon class="iso-face iso-top" points="0.0,-0.8 43.3,24.2 0.0,49.2 -43.3,24.2"/><g class="iso-icon" transform="matrix(43.30 25.00 -43.30 25.00 0.0 -0.8) translate(0.22 0.22) scale(0.56)"><use href="#i-shield" width="1" height="1"/></g></g></a></g></g></svg><!-- blocks:end -->
+                    <p class="blocks-caption" id="blocks-caption" aria-hidden="true"></p>
                 </div>
             </div>
         </section>
 
         <section class="section" id="about" aria-labelledby="about-title">
             <div class="container">
-                <h2 class="section-title" id="about-title" data-i18n="about.title">About me</h2>
+                <header class="section-head">
+                    <h2 class="section-title" id="about-title" data-i18n="about.title">About me</h2>
+                </header>
                 <div class="about">
                     <div class="prose">
                         <p data-i18n-html="about.p1">
@@ -938,20 +952,20 @@
                     </div>
                     <dl class="facts">
                         <div>
-                            <dt data-i18n="fact.running">in production</dt>
-                            <dd><a href="#minecraft" data-i18n="fact.running.v">about 700 Minecraft servers</a></dd>
+                            <dt data-i18n="fact.running">In production</dt>
+                            <dd><a class="text-link" href="#minecraft" data-i18n="fact.running.v">About 500 Minecraft servers</a></dd>
                         </div>
                         <div>
-                            <dt data-i18n="fact.languages">speaks</dt>
+                            <dt data-i18n="fact.languages">Speaks</dt>
                             <dd data-i18n="fact.languages.v">French, English, Spanish</dd>
                         </div>
                         <div>
-                            <dt data-i18n="fact.focus">focus</dt>
+                            <dt data-i18n="fact.focus">Focus</dt>
                             <dd data-i18n="fact.focus.v">Full-stack, data, security</dd>
                         </div>
                         <div>
-                            <dt>github</dt>
-                            <dd><a href="https://github.com/Xyness" target="_blank" rel="noopener">@Xyness</a></dd>
+                            <dt>GitHub</dt>
+                            <dd><a class="text-link" href="https://github.com/Xyness" target="_blank" rel="noopener">@Xyness</a></dd>
                         </div>
                     </dl>
                 </div>
@@ -960,7 +974,9 @@
 
         <section class="section" id="stack" aria-labelledby="stack-title">
             <div class="container">
-                <h2 class="section-title" id="stack-title" data-i18n="stack.title">What I work with</h2>
+                <header class="section-head">
+                    <h2 class="section-title" id="stack-title" data-i18n="stack.title">What I work with</h2>
+                </header>
                 <ul class="stack">
                     <li>
                         <span class="stack-label" data-i18n="stack.languages">Languages</span>
@@ -969,22 +985,22 @@
                     <li>
                         <span class="stack-label" data-i18n="stack.backend">Backend</span>
                         <span class="stack-items" data-i18n="stack.backend.v">FastAPI, Node.js, Next.js, REST APIs</span>
-                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#sentinel">Sentinel</a>, <a href="#gitpulse">GitPulse</a></span>
+                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a class="text-link" href="#sentinel">Sentinel</a>, <a class="text-link" href="#gitpulse">GitPulse</a></span>
                     </li>
                     <li>
                         <span class="stack-label" data-i18n="stack.data">Data &amp; AI</span>
                         <span class="stack-items" data-i18n="stack.data.v">Pandas, scikit-learn, Spark, Kafka, statistics</span>
-                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#sentinel">Sentinel</a>, <a href="#xbans">XBans</a></span>
+                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a class="text-link" href="#sentinel">Sentinel</a>, <a class="text-link" href="#xbans">XBans</a></span>
                     </li>
                     <li>
                         <span class="stack-label" data-i18n="stack.infra">Infrastructure</span>
                         <span class="stack-items" data-i18n="stack.infra.v">Docker, Linux, Git, CI/CD, VPS and cloud</span>
-                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#sentinel">Sentinel</a>, <a href="#sysaudit">SysAudit</a></span>
+                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a class="text-link" href="#sentinel">Sentinel</a>, <a class="text-link" href="#sysaudit">SysAudit</a></span>
                     </li>
                     <li>
                         <span class="stack-label" data-i18n="stack.security">Security</span>
                         <span class="stack-items" data-i18n="stack.security.v">Application security, server auditing, attack surface mapping</span>
-                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#phantom">Phantom</a>, <a href="#sysaudit">SysAudit</a></span>
+                        <span class="stack-proof"><span data-i18n="stack.in">in</span> <a class="text-link" href="#phantom">Phantom</a>, <a class="text-link" href="#sysaudit">SysAudit</a></span>
                     </li>
                 </ul>
             </div>
@@ -992,17 +1008,19 @@
 
         <section class="section" id="projects" aria-labelledby="projects-title">
             <div class="container">
-                <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projects</h2>
-                <p class="section-intro" data-i18n="projects.intro">
-                    These four are the ones I would show first. Each
-                    repository has a README with the details.
-                </p>
+                <header class="section-head">
+                    <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projects</h2>
+                    <p class="section-text" data-i18n="projects.intro">
+                        These four are the ones I would show first. Each
+                        repository has a README with the details.
+                    </p>
+                </header>
 
                 <div class="projects">
-                    <article class="project" id="sentinel">
+                    <article class="project" id="sentinel" style="--mark: #ffb547">
                         <img class="project-shot" src="img/sentinel.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
                         <div>
-                            <h3 class="project-title"><a href="https://github.com/Xyness/Sentinel" target="_blank" rel="noopener">Sentinel</a></h3>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/Sentinel" target="_blank" rel="noopener">Sentinel</a> <span class="kind" data-i18n="kind.sentinel">Anomaly detection</span></h3>
                             <p class="project-desc" data-i18n="proj.sentinel">
                                 Detects anomalies in a stream of crypto
                                 trades. Kafka carries the trades, Spark
@@ -1016,10 +1034,10 @@
                         </div>
                     </article>
 
-                    <article class="project" id="phantom">
+                    <article class="project" id="phantom" style="--mark: #8f6dff">
                         <img class="project-shot" src="img/phantom.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
                         <div>
-                            <h3 class="project-title"><a href="https://github.com/Xyness/Phantom" target="_blank" rel="noopener">Phantom</a></h3>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/Phantom" target="_blank" rel="noopener">Phantom</a> <span class="kind" data-i18n="kind.phantom">Attack surface mapping</span></h3>
                             <p class="project-desc" data-i18n="proj.phantom">
                                 Maps the attack surface of a host you are
                                 allowed to scan. It checks open ports and
@@ -1034,10 +1052,10 @@
                         </div>
                     </article>
 
-                    <article class="project" id="sysaudit">
+                    <article class="project" id="sysaudit" style="--mark: #2fe0b5">
                         <img class="project-shot" src="img/sysaudit.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
                         <div>
-                            <h3 class="project-title"><a href="https://github.com/Xyness/SysAudit" target="_blank" rel="noopener">SysAudit</a></h3>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/SysAudit" target="_blank" rel="noopener">SysAudit</a> <span class="kind" data-i18n="kind.sysaudit">Security audit</span></h3>
                             <p class="project-desc" data-i18n="proj.sysaudit">
                                 A command-line tool that audits the security
                                 of the machine it runs on, under Linux,
@@ -1050,10 +1068,10 @@
                         </div>
                     </article>
 
-                    <article class="project" id="gitpulse">
+                    <article class="project" id="gitpulse" style="--mark: #4f8dff">
                         <img class="project-shot" src="img/gitpulse.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
                         <div>
-                            <h3 class="project-title"><a href="https://github.com/Xyness/GitPulse" target="_blank" rel="noopener">GitPulse</a></h3>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/GitPulse" target="_blank" rel="noopener">GitPulse</a> <span class="kind" data-i18n="kind.gitpulse">GitHub profiles</span></h3>
                             <p class="project-desc" data-i18n="proj.gitpulse">
                                 Enter a GitHub username to see the profile
                                 as a constellation of repositories, with a
@@ -1063,90 +1081,123 @@
                                 works without logging in.
                             </p>
                             <p class="tech">Next.js, TypeScript, D3, Tailwind</p>
-                            <a class="project-live" href="https://git-pulse-virid.vercel.app" target="_blank" rel="noopener" aria-label="GitPulse, live demo" data-i18n-aria="aria.live" data-i18n="proj.live">live demo</a>
+                            <a class="project-live text-link" href="https://git-pulse-virid.vercel.app" target="_blank" rel="noopener" aria-label="GitPulse, live demo" data-i18n-aria="aria.live" data-i18n="proj.live">Live demo</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="minecraft" id="minecraft">
-                    <div class="sub-head">
-                        <h3 data-i18n="mc.title">Minecraft plugins</h3>
-                        <span class="rule"></span>
-                    </div>
+                    <h3 class="sub-title" data-i18n="mc.title">Minecraft</h3>
                     <p class="sub-intro" data-i18n="mc.intro">
-                        I write Minecraft plugins in Java. There are two
-                        land claim plugins and a framework with several
-                        addons built on it. Some are open source and the
-                        others are paid. They are used on public servers.
+                        I write Minecraft plugins in Java: two land claim
+                        plugins, and a framework that six other plugins are
+                        built on. I also make Prism, a Minecraft server. Some
+                        are open source and the others are paid.
                     </p>
                     <ul class="plugins">
-                        <li class="plugin">
-                            <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/SimpleClaimSystem" target="_blank" rel="noopener">SimpleClaimSystem</a> <span class="badge" data-i18n="badge.open">open source</span></span>
-                                <span class="plugin-body">
-                                    <span class="plugin-desc" data-i18n="mc.scs">Land protection based on chunks. Players claim, merge and sell land through menus, and each claim has more than 30 settings. It integrates with map plugins and has an API for other plugins. It supports Minecraft 1.18 and later, including Folia.</span>
-                                    <span class="stat" data-i18n-html="mc.scs.stats">100k+ downloads, <a href="https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435" target="_blank" rel="noopener">about 700 servers</a>, <a href="https://www.spigotmc.org/resources/115568/" target="_blank" rel="noopener">rated 4.9/5 on Spigot</a></span>
-                                </span>
+                        <li class="plugin" id="prism" style="--mark: #3cc4f2">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-prism"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://prism.celestis.dev" target="_blank" rel="noopener">Prism</a> <span class="kind" data-i18n="kind.prism">Minecraft server</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.prism">A Minecraft 26.4 server built on CanvasMC and Folia, where each region of the world ticks on its own core. Folia plugins run on it as they are, most Paper plugins load too, and the server is run from a dashboard in the browser.</p>
                             </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
                         </li>
-                        <li class="plugin">
-                            <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/simpleclaimsystem2" target="_blank" rel="noopener">SimpleClaimSystem 2</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.scs2">A rewrite for servers that need more than one permission list per claim. It adds roles for each claim, more than 130 permissions, more than 70 protection flags, renting, and an audit log that can be exported.</span>
+                        <li class="plugin" id="simpleclaimsystem" style="--mark: #b26bff">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://github.com/Xyness/SimpleClaimSystem" target="_blank" rel="noopener">SimpleClaimSystem</a> <span class="kind" data-i18n="kind.claims">Land claims</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.scs">Land protection based on chunks. Players claim, merge and sell land through menus, and each claim has more than 30 settings. It integrates with map plugins and has an API for other plugins. It supports Minecraft 1.18 and later, including Folia.</p>
+                                <p class="plugin-stat" data-i18n-html="mc.scs.stats">100k+ downloads, <a class="text-link" href="https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435" target="_blank" rel="noopener">about 500 servers</a>, <a class="text-link" href="https://www.spigotmc.org/resources/115568/" target="_blank" rel="noopener">rated 4.9/5 on Spigot</a></p>
                             </div>
+                            <span class="licence open" data-i18n="badge.open">Open source</span>
                         </li>
-                        <li class="plugin">
-                            <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/XCore" target="_blank" rel="noopener">XCore</a> <span class="badge" data-i18n="badge.open">open source</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xcore">The framework that my other X plugins depend on. It has three cache layers, synchronisation between servers through Redis, an addon loader, menus defined in YAML, an economy with several currencies and a web dashboard.</span>
+                        <li class="plugin" style="--mark: #b26bff">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://celestis.dev/plugins/simpleclaimsystem2" target="_blank" rel="noopener">SimpleClaimSystem 2</a> <span class="kind" data-i18n="kind.claims">Land claims</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.scs2">A rewrite for servers that need more than one permission list per claim. It adds roles for each claim, more than 130 permissions, more than 70 protection flags, renting, and an audit log that can be exported.</p>
                             </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
                         </li>
-                        <li class="plugin" id="xbans">
-                            <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xbans" target="_blank" rel="noopener">XBans</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xbans">Handles bans, mutes, warnings, jails and ban waves. A Bayesian classifier trained on five languages analyses the chat, including obfuscated messages, and alt account detection combines eleven signals.</span>
+                        <li class="plugin" style="--mark: #25c4ef">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-cpu"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://github.com/Xyness/XCore" target="_blank" rel="noopener">XCore</a> <span class="kind" data-i18n="kind.framework">Framework</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.xcore">The framework that my other X plugins depend on. It has three cache layers, synchronisation between servers through Redis, an addon loader, menus defined in YAML, an economy with several currencies and a web dashboard.</p>
                             </div>
+                            <span class="licence open" data-i18n="badge.open">Open source</span>
                         </li>
-                        <li class="plugin">
-                            <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xauctionhouse" target="_blank" rel="noopener">XAuctionHouse</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xah">Fixed-price listings and live auctions in any currency that XCore handles. It includes snipe protection, tiered bids, search and a price history.</span>
+                        <li class="plugin" id="xbans" style="--mark: #ff6b8b">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-shield-ban"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://celestis.dev/plugins/xbans" target="_blank" rel="noopener">XBans</a> <span class="kind" data-i18n="kind.moderation">Moderation</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.xbans">Handles bans, mutes, warnings, jails and ban waves. A Bayesian classifier trained on five languages analyses the chat, including obfuscated messages, and alt account detection combines eleven signals.</p>
                             </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
                         </li>
-                        <li class="plugin">
-                            <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xlogin" target="_blank" rel="noopener">XLogin</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xlogin">Decides online mode for each player. Premium accounts log in with their skin and without a password, and other players register. It also has TOTP two-factor authentication and sessions shared between servers. A single jar works on Velocity, BungeeCord and XCore.</span>
+                        <li class="plugin" style="--mark: #ffb547">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-gavel"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://celestis.dev/plugins/xauctionhouse" target="_blank" rel="noopener">XAuctionHouse</a> <span class="kind" data-i18n="kind.auctions">Auction house</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.xah">Fixed-price listings and live auctions in any currency that XCore handles. It includes snipe protection, tiered bids, search and a price history.</p>
                             </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
                         </li>
-                        <li class="plugin">
-                            <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xantilag" target="_blank" rel="noopener">XAntiLag</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xantilag">Limits lag before it builds up, with caps per chunk, mob and item stacking, and redstone clock detection. A TPS monitor applies stronger optimisations when the server slows down and removes them when it recovers.</span>
+                        <li class="plugin" style="--mark: #4f8dff">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-lock"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://celestis.dev/plugins/xlogin" target="_blank" rel="noopener">XLogin</a> <span class="kind" data-i18n="kind.login">Logins</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.xlogin">Decides online mode for each player. Premium accounts log in with their skin and without a password, and other players register. It also has TOTP two-factor authentication and sessions shared between servers. A single jar works on Velocity, BungeeCord and XCore.</p>
                             </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
+                        </li>
+                        <li class="plugin" style="--mark: #2fe0b5">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-zap"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://celestis.dev/plugins/xantilag" target="_blank" rel="noopener">XAntiLag</a> <span class="kind" data-i18n="kind.performance">Performance</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.xantilag">Limits lag before it builds up, with caps per chunk, mob and item stacking, and redstone clock detection. A TPS monitor applies stronger optimisations when the server slows down and removes them when it recovers.</p>
+                            </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
+                        </li>
+                        <li class="plugin" style="--mark: #ffb547">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-store"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://celestis.dev/plugins/xshop" target="_blank" rel="noopener">XShop</a> <span class="kind" data-i18n="kind.shop">Server shop</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.xshop">A server shop set up from the browser, with an audit that finds the price loops players could exploit.</p>
+                            </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
+                        </li>
+                        <li class="plugin" style="--mark: #b5e655">
+                            <span class="mark-tile" aria-hidden="true"><svg><use href="#i-trophy"/></svg></span>
+                            <div>
+                                <h4 class="plugin-title"><a class="plugin-link" href="https://celestis.dev/plugins/xpass" target="_blank" rel="noopener">XPass</a> <span class="kind" data-i18n="kind.pass">Season pass</span></h4>
+                                <p class="plugin-desc" data-i18n="mc.xpass">A season pass set up from the browser: missions, tiers and two reward tracks, and nothing is lost when a season ends.</p>
+                            </div>
+                            <span class="licence" data-i18n="badge.paid">Paid</span>
                         </li>
                     </ul>
                 </div>
 
                 <p class="more">
-                    <a href="https://github.com/Xyness?tab=repositories" target="_blank" rel="noopener">
-                        <span data-i18n="projects.more">My other repositories are on GitHub</span>
-                    </a>
+                    <a class="text-link" href="https://github.com/Xyness?tab=repositories" target="_blank" rel="noopener" data-i18n="projects.more">My other repositories are on GitHub</a>
                 </p>
             </div>
         </section>
 
-        <section class="section" id="contact" aria-labelledby="contact-title">
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
             <div class="container">
-                <h2 class="section-title" id="contact-title" data-i18n="contact.title">Contact</h2>
-                <p class="contact-desc" data-i18n="contact.desc">
-                    The best way to reach me is by email. I read every
-                    message and answer most of them, whether you are writing
-                    about a project or with a question.
-                </p>
-                <div class="contact-links">
-                    <a href="mailto:xyness@icloud.com" class="contact-link">xyness@icloud.com</a>
-                    <a href="https://github.com/Xyness" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+                <header class="section-head">
+                    <h2 class="section-title" id="contact-title" data-i18n="contact.title">Contact</h2>
+                    <p class="section-text" data-i18n="contact.desc">
+                        The best way to reach me is by email. I read every
+                        message and answer most of them, whether you are writing
+                        about a project or with a question.
+                    </p>
+                </header>
+                <div class="actions">
+                    <a href="mailto:xyness@icloud.com" class="btn">xyness@icloud.com</a>
+                    <a href="https://github.com/Xyness" target="_blank" rel="noopener" class="btn btn-quiet">GitHub</a>
                 </div>
             </div>
         </section>
@@ -1156,7 +1207,7 @@
     <footer>
         <div class="container">
             <span><span class="name">Xyness</span>, 2026</span>
-            <a href="https://github.com/Xyness/xyness.github.io" target="_blank" rel="noopener" data-i18n="footer.source">source</a>
+            <a href="https://github.com/Xyness/xyness.github.io" target="_blank" rel="noopener" data-i18n="footer.source">Source</a>
         </div>
     </footer>
 
@@ -1165,32 +1216,41 @@
             en: {},
             fr: {
                 "meta.title": "Xyness | Portfolio",
-                "meta.desc": "Portfolio de Xyness, étudiant en informatique, big data et IA. Des outils de sécurité et de data, et des plugins Minecraft utilisés sur environ 700 serveurs.",
+                "meta.desc": "Portfolio de Xyness, étudiant en informatique, big data et IA. Des outils de sécurité et de data, et des plugins Minecraft utilisés sur environ 500 serveurs.",
                 "skip": "Aller au contenu",
                 "aria.top": "Xyness, retour en haut",
                 "aria.nav": "Sections",
                 "aria.lang": "Langue",
                 "aria.menu": "Menu",
                 "aria.live": "GitPulse, démo en ligne",
+                "aria.blocks": "Les projets",
 
-                "nav.about": "à propos",
-                "nav.stack": "stack",
-                "nav.projects": "projets",
-                "nav.contact": "contact",
+                "nav.about": "À propos",
+                "nav.stack": "Stack",
+                "nav.projects": "Projets",
+                "nav.contact": "Contact",
 
-                "hero.title": "Je suis Xyness. J'écris des outils et des plugins Minecraft.",
-                "hero.lede": "Je suis étudiant en informatique, big data et IA. La plupart des projets présentés ici sont nés d'un besoin sur un serveur que je gère, et j'ai continué à les développer parce que je m'en sers. L'un de mes plugins est installé sur <a href=\"#minecraft\">environ 700 serveurs Minecraft</a>.",
+                "hero.title": "<span class=\"line\">Je suis Xyness.</span> J'écris des outils et des plugins Minecraft.",
+                "hero.lede": "Je suis étudiant en informatique, big data et IA. La plupart des projets présentés ici sont nés d'un besoin sur un serveur que je gère, et j'ai continué à les développer parce que je m'en sers. L'un de mes plugins est installé sur <a class=\"text-link\" href=\"#minecraft\">environ 500 serveurs Minecraft</a>.",
                 "hero.cta1": "Voir les projets",
                 "hero.cta2": "Me contacter",
+
+                "block.about": "Xyness, à propos",
+                "block.prism": "Prism, serveur Minecraft",
+                "block.phantom": "Phantom, cartographie de surface d'attaque",
+                "block.sentinel": "Sentinel, détection d'anomalies",
+                "block.simpleclaimsystem": "SimpleClaimSystem, protection de terrain",
+                "block.sysaudit": "SysAudit, audit de sécurité",
+                "block.gitpulse": "GitPulse, profils GitHub",
 
                 "about.title": "À propos",
                 "about.p1": "J'étudie l'informatique, le big data et l'IA, avec pas mal de maths et de statistiques. La plus grande partie de ce que je sais faire en développement vient des projets ci-dessous, que j'ai commencés à côté des cours.",
                 "about.p2": "Je réalise mes projets du début à la fin et je continue à les maintenir après leur sortie. Je fais très attention à la sécurité, parce que j'administre mes propres serveurs et que j'ai déjà eu à gérer les problèmes qui arrivent quand elle est négligée.",
-                "fact.running": "en production",
-                "fact.running.v": "environ 700 serveurs Minecraft",
-                "fact.languages": "langues",
+                "fact.running": "En production",
+                "fact.running.v": "Environ 500 serveurs Minecraft",
+                "fact.languages": "Langues",
                 "fact.languages.v": "Français, anglais, espagnol",
-                "fact.focus": "domaines",
+                "fact.focus": "Domaines",
                 "fact.focus.v": "Full-stack, data, sécurité",
 
                 "stack.title": "Ce que j'utilise",
@@ -1209,6 +1269,10 @@
                 "projects.title": "Projets",
                 "projects.intro": "Voici les quatre que je montrerais en premier. Le README de chaque dépôt donne les détails.",
                 "projects.more": "Mes autres dépôts sont sur GitHub",
+                "kind.sentinel": "Détection d'anomalies",
+                "kind.phantom": "Cartographie de surface d'attaque",
+                "kind.sysaudit": "Audit de sécurité",
+                "kind.gitpulse": "Profils GitHub",
                 "proj.sentinel": "Détecte les anomalies dans un flux de trades crypto. Kafka transporte les trades, Spark calcule des features pour chaque minute et un Isolation Forest signale ceux qui sortent de l'ordinaire. Un simulateur injecte des anomalies connues, ce qui permet de mesurer la précision du détecteur.",
                 "proj.sentinel.stat": "La CI exécute le pipeline complet",
                 "proj.phantom": "Cartographie la surface d'attaque d'une machine que vous avez le droit de scanner. Il examine les ports ouverts et les services derrière, les enregistrements DNS et les sous-domaines, la configuration TLS et HTTP, ainsi que les fichiers oubliés à la racine du site. Le scanner de ports est un binaire séparé, écrit en Rust.",
@@ -1216,25 +1280,37 @@
                 "proj.sysaudit": "Un outil en ligne de commande qui audite la sécurité de la machine sur laquelle il tourne, sous Linux, macOS ou Windows. Il donne une note sur 100 et un rapport HTML en un seul fichier, où chaque problème est accompagné des commandes pour le corriger.",
                 "proj.sysaudit.stat": "394 tests, CI sous Linux, macOS et Windows",
                 "proj.gitpulse": "Entrez un pseudo GitHub pour voir le profil sous forme de constellation de dépôts, avec une heatmap de contributions cliquable, les langages utilisés au fil des années et un récap façon Wrapped qui a sa propre URL. Aucune connexion n'est nécessaire.",
-                "proj.live": "démo en ligne",
+                "proj.live": "Démo en ligne",
 
-                "mc.title": "Plugins Minecraft",
-                "mc.intro": "J'écris des plugins Minecraft en Java. Il y a deux plugins de protection de terrain et un framework sur lequel reposent plusieurs addons. Certains sont open source, les autres sont payants. Ils sont utilisés sur des serveurs publics.",
+                "mc.title": "Minecraft",
+                "mc.intro": "J'écris des plugins Minecraft en Java : deux plugins de protection de terrain, et un framework sur lequel reposent six autres plugins. Je fais aussi Prism, un serveur Minecraft. Certains sont open source, les autres sont payants.",
+                "kind.prism": "Serveur Minecraft",
+                "kind.claims": "Protection de terrain",
+                "kind.framework": "Framework",
+                "kind.moderation": "Modération",
+                "kind.auctions": "Hôtel des ventes",
+                "kind.login": "Connexion",
+                "kind.performance": "Performances",
+                "kind.shop": "Boutique",
+                "kind.pass": "Pass saisonnier",
+                "mc.prism": "Un serveur Minecraft 26.4 basé sur CanvasMC et Folia, où chaque région du monde tourne sur son propre cœur. Les plugins Folia y tournent tels quels, la plupart des plugins Paper se chargent aussi, et le serveur se gère depuis un dashboard dans le navigateur.",
                 "mc.scs": "Protection de terrain par chunks. Les joueurs revendiquent, fusionnent et vendent leurs terrains depuis des menus, et chaque claim a plus de 30 réglages. Le plugin s'intègre aux plugins de carte et a une API pour les autres plugins. Il fonctionne à partir de Minecraft 1.18, y compris sur Folia.",
-                "mc.scs.stats": "Plus de 100k téléchargements, <a href=\"https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435\" target=\"_blank\" rel=\"noopener\">environ 700 serveurs</a>, <a href=\"https://www.spigotmc.org/resources/115568/\" target=\"_blank\" rel=\"noopener\">noté 4,9/5 sur Spigot</a>",
+                "mc.scs.stats": "Plus de 100k téléchargements, <a class=\"text-link\" href=\"https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435\" target=\"_blank\" rel=\"noopener\">environ 500 serveurs</a>, <a class=\"text-link\" href=\"https://www.spigotmc.org/resources/115568/\" target=\"_blank\" rel=\"noopener\">noté 4,9/5 sur Spigot</a>",
                 "mc.scs2": "Une réécriture pour les serveurs à qui une seule liste de permissions par claim ne suffit plus. Elle ajoute des rôles par claim, plus de 130 permissions, plus de 70 flags de protection, la location, et un journal d'audit exportable.",
                 "mc.xcore": "Le framework dont dépendent mes autres plugins X. Il a trois niveaux de cache, la synchronisation entre serveurs via Redis, un chargeur d'addons, des menus définis en YAML, une économie à plusieurs devises et un dashboard web.",
                 "mc.xbans": "Gère les bans, les mutes, les avertissements, les prisons et les vagues de bannissement. Un classifieur bayésien entraîné sur cinq langues analyse le chat, y compris les messages obfusqués, et la détection des doubles comptes combine onze signaux.",
                 "mc.xah": "Ventes à prix fixe et enchères en direct dans toutes les devises gérées par XCore. Il inclut une protection anti-snipe, des paliers d'enchère, une recherche et un historique des prix.",
                 "mc.xlogin": "Décide du mode online joueur par joueur. Les comptes premium se connectent avec leur skin et sans mot de passe, les autres joueurs s'enregistrent. Il a aussi la double authentification TOTP et des sessions partagées entre serveurs. Un seul jar fonctionne sur Velocity, BungeeCord et XCore.",
                 "mc.xantilag": "Limite le lag avant qu'il ne s'installe, avec des plafonds par chunk, l'empilement des mobs et des items, et la détection des horloges redstone. Un moniteur de TPS applique des optimisations plus fortes quand le serveur ralentit et les retire quand il récupère.",
-                "badge.open": "open source",
-                "badge.paid": "payant",
+                "mc.xshop": "Une boutique de serveur qui se configure depuis le navigateur, avec un audit qui repère les boucles de prix que les joueurs pourraient exploiter.",
+                "mc.xpass": "Un pass saisonnier qui se configure depuis le navigateur : missions, paliers et deux pistes de récompenses, et rien n'est perdu à la fin d'une saison.",
+                "badge.open": "Open source",
+                "badge.paid": "Payant",
 
                 "contact.title": "Contact",
                 "contact.desc": "Le mieux est de m'écrire par mail. Je lis tous les messages et je réponds à la plupart, que ce soit pour un projet ou pour une question.",
 
-                "footer.source": "source"
+                "footer.source": "Source"
             }
         };
 
@@ -1242,6 +1318,7 @@
         const nav = document.getElementById('nav');
         const navLinks = document.getElementById('nav-links');
         const menuBtn = document.getElementById('menu-toggle');
+        const caption = document.getElementById('blocks-caption');
         const descMeta = document.querySelector('meta[name="description"]');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -1305,6 +1382,22 @@
             });
         });
 
+        // the line under the blocks: the name of the one under the pointer, in its colour, and what it is
+        document.querySelectorAll('.block-cube a').forEach(block => {
+            const show = () => {
+                const [name, ...rest] = block.getAttribute('aria-label').split(', ');
+                const strong = document.createElement('b');
+                strong.textContent = name;
+                strong.style.setProperty('--mark', block.dataset.mark);
+                caption.replaceChildren(strong, rest.length ? ', ' + rest.join(', ') : '');
+            };
+            const hide = () => caption.replaceChildren();
+            block.addEventListener('mouseenter', show);
+            block.addEventListener('focus', show);
+            block.addEventListener('mouseleave', hide);
+            block.addEventListener('blur', hide);
+        });
+
         function setMenu(open) {
             nav.classList.toggle('is-open', open);
             menuBtn.setAttribute('aria-expanded', String(open));
@@ -1319,6 +1412,7 @@
             setMenu(false);
         });
 
+        // the header's link to the section being read
         const links = Array.from(navLinks.querySelectorAll('a'));
         const sections = links.map(a => document.querySelector(a.getAttribute('href')));
         let frame = 0;
@@ -1326,8 +1420,6 @@
         function update() {
             frame = 0;
             const y = window.scrollY;
-            nav.classList.toggle('is-scrolled', y > 24);
-
             const height = window.innerHeight;
             const maxScroll = Math.max(1, document.documentElement.scrollHeight - height);
             const progress = Math.min(1, y / maxScroll);
