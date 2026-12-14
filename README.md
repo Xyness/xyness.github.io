@@ -1,7 +1,7 @@
 # xyness.github.io
 
-The source of [xyness.github.io](https://xyness.github.io/), my portfolio. One HTML file with its
-CSS and JavaScript inline, no build step, no framework, nothing loaded from another domain.
+The source of [xyness.github.io](https://xyness.github.io/), my portfolio. It's one HTML file with its CSS and JavaScript inline, and it needs no build step or
+framework and loads nothing from another domain.
 
 ## Running it
 
