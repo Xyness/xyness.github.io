@@ -32,7 +32,6 @@
                 if (!value && key === 'lang' && /^fr\b/i.test(navigator.language || '')) return 'fr';
                 return value;
             }
-            root.classList.add('js');
             root.setAttribute('data-theme', pick('theme') === 'light' ? 'light' : 'dark');
             if (pick('lang') === 'fr') {
                 root.lang = 'fr';
@@ -81,14 +80,6 @@
             --text-3: #7b7f8d;
             --accent: #7e8de0;
             --accent-strong: #9aa7ed;
-            --accent-soft: rgba(126, 141, 224, 0.14);
-            --teal: #5fb6a8;
-            --teal-soft: rgba(95, 182, 168, 0.12);
-            --amber: #d7a45a;
-            --amber-soft: rgba(215, 164, 90, 0.12);
-            --glow: rgba(126, 141, 224, 0.08);
-            --grid: rgba(228, 231, 242, 0.07);
-            --nav-bg: rgba(12, 14, 20, 0.72);
             --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
@@ -96,7 +87,6 @@
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
             --dur-fast: 180ms;
             --dur: 280ms;
-            --radius: 12px;
             --radius-sm: 8px;
             --max: 1000px;
             --gutter: 40px;
@@ -115,14 +105,6 @@
             --text-3: #6b6f7d;
             --accent: #4f5dc2;
             --accent-strong: #3e4bb0;
-            --accent-soft: rgba(79, 93, 194, 0.11);
-            --teal: #1f6f61;
-            --teal-soft: rgba(31, 111, 97, 0.11);
-            --amber: #875a07;
-            --amber-soft: rgba(135, 90, 7, 0.11);
-            --glow: rgba(79, 93, 194, 0.1);
-            --grid: rgba(20, 24, 40, 0.09);
-            --nav-bg: rgba(249, 249, 251, 0.75);
             color-scheme: light;
         }
 
@@ -136,9 +118,7 @@
 
         body {
             font-family: var(--font-body);
-            background:
-                radial-gradient(ellipse 90% 50% at 50% -10%, var(--glow), transparent 60%) no-repeat,
-                var(--bg);
+            background: var(--bg);
             color: var(--text);
             line-height: 1.65;
             min-height: 100vh;
@@ -167,11 +147,6 @@
         ::view-transition-new(root) {
             animation-duration: 350ms;
             animation-timing-function: var(--ease);
-        }
-
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(14px); }
-            to   { opacity: 1; transform: none; }
         }
 
         .container {
@@ -211,9 +186,7 @@
             justify-content: space-between;
             gap: 16px;
             padding: 20px max(var(--gutter), env(safe-area-inset-right)) 20px max(var(--gutter), env(safe-area-inset-left));
-            background: var(--nav-bg);
-            backdrop-filter: blur(12px) saturate(140%);
-            -webkit-backdrop-filter: blur(12px) saturate(140%);
+            background: var(--bg);
             border-bottom: 1px solid transparent;
             transition: padding var(--dur) var(--ease), border-color var(--dur) var(--ease);
         }
@@ -233,7 +206,6 @@
             transition: color var(--dur-fast) var(--ease);
         }
 
-        .nav-logo .dot { color: var(--accent); }
         .nav-logo:hover { color: var(--accent); }
 
         .nav-right {
@@ -257,26 +229,17 @@
             transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
         }
 
-        .nav-links a::after {
-            content: "";
-            position: absolute;
-            left: 50%;
-            bottom: 1px;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: var(--accent);
-            transform: translateX(-50%) scale(0);
-            transition: transform var(--dur) var(--ease-out);
-        }
-
         .nav-links a:hover {
             color: var(--text);
             background: var(--surface-hover);
         }
 
-        .nav-links a.is-active { color: var(--text); }
-        .nav-links a.is-active::after { transform: translateX(-50%) scale(1); }
+        .nav-links a.is-active {
+            color: var(--text);
+            text-decoration: underline;
+            text-decoration-color: var(--accent);
+            text-underline-offset: 6px;
+        }
 
         .nav-actions {
             display: flex;
@@ -287,9 +250,6 @@
         .lang-switch {
             display: flex;
             height: 36px;
-            border: 1px solid var(--line);
-            border-radius: 7px;
-            overflow: hidden;
         }
 
         .lang-btn {
@@ -307,8 +267,10 @@
         .lang-btn:hover { color: var(--text); }
 
         .lang-btn.is-active {
-            color: var(--accent);
-            background: var(--accent-soft);
+            color: var(--text);
+            text-decoration: underline;
+            text-decoration-color: var(--accent);
+            text-underline-offset: 5px;
         }
 
         .icon-btn {
@@ -353,36 +315,6 @@
             overflow: hidden;
         }
 
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background-image: radial-gradient(var(--grid) 1px, transparent 1.6px);
-            background-size: 28px 28px;
-            -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, #000 0%, transparent 70%);
-            mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, #000 0%, transparent 70%);
-        }
-
-        .hero .container { position: relative; }
-
-        .eyebrow {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-family: var(--font-mono);
-            font-size: 0.8125rem;
-            letter-spacing: 0.04em;
-            color: var(--accent);
-            margin-bottom: 28px;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 22px;
-            height: 1px;
-            background: currentColor;
-        }
-
         .hero h1 {
             font-family: var(--font-display);
             font-weight: 500;
@@ -423,12 +355,6 @@
             transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
         }
 
-        .btn svg {
-            width: 15px;
-            height: 15px;
-            transition: transform var(--dur) var(--ease-out);
-        }
-
         .btn-primary {
             background: var(--accent);
             color: var(--bg);
@@ -439,8 +365,6 @@
             background: var(--accent-strong);
             border-color: var(--accent-strong);
         }
-
-        .btn-primary:hover svg { transform: translateX(3px); }
 
         .btn-ghost {
             color: var(--text-2);
@@ -453,31 +377,7 @@
             background: var(--surface);
         }
 
-        .hero .eyebrow,
-        .hero h1,
-        .hero .lede,
-        .hero .actions {
-            animation: rise 0.8s var(--ease-out) both;
-        }
-
-        .hero h1 { animation-delay: 70ms; }
-        .hero .lede { animation-delay: 140ms; }
-        .hero .actions { animation-delay: 210ms; }
-
         .section { padding: 112px 0; }
-
-        .section-head {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.06em;
-            margin-bottom: 18px;
-        }
-
-        .section-head .index { color: var(--accent); }
-        .section-head .kicker { color: var(--text-3); }
 
         .rule {
             flex: 1;
@@ -502,13 +402,6 @@
             max-width: 58ch;
             margin: -24px 0 40px;
             text-wrap: pretty;
-        }
-
-        .js .reveal { opacity: 0; }
-
-        .reveal.is-visible {
-            animation: rise 0.8s var(--ease-out) both;
-            animation-delay: calc(var(--i, 0) * 60ms);
         }
 
         .about {
@@ -617,174 +510,108 @@
             border-color: var(--accent);
         }
 
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
+        .projects { border-top: 1px solid var(--line); }
 
-        .card {
+        .project {
             position: relative;
-            display: flex;
-            flex-direction: column;
-            padding: 26px 28px 24px;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), translate var(--dur) var(--ease-out);
+            display: grid;
+            grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--line);
         }
 
-        .card:hover,
-        .card:focus-within {
-            border-color: var(--line-strong);
-            background: var(--surface-hover);
-            translate: 0 -2px;
-        }
-
-        .card:has(a:focus-visible) {
+        .project:has(.project-title a:focus-visible) {
             outline: 2px solid var(--accent);
             outline-offset: 3px;
         }
 
-        .card-shot {
+        .project-shot {
             display: block;
             width: 100%;
             height: auto;
             aspect-ratio: 16 / 10;
             object-fit: cover;
             object-position: top;
-            margin-bottom: 22px;
-            background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-sm);
             transition: border-color var(--dur) var(--ease);
         }
 
-        .card:hover .card-shot { border-color: var(--line-strong); }
+        .project:hover .project-shot { border-color: var(--line-strong); }
 
-        .card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .card-title {
+        .project-title {
             font-family: var(--font-display);
             font-weight: 500;
             font-size: 1.3125rem;
             letter-spacing: -0.015em;
             line-height: 1.2;
+            margin-bottom: 10px;
         }
 
-        .card-title a {
+        .project-title a {
             text-decoration: none;
             outline: none;
+            transition: color var(--dur-fast) var(--ease);
         }
 
-        .card-title a::after {
+        .project-title a::after {
             content: "";
             position: absolute;
             inset: 0;
         }
 
-        .card-arrow {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-            color: var(--text-3);
-            transition: color var(--dur) var(--ease), transform var(--dur) var(--ease-out);
-        }
+        .project:hover .project-title a { color: var(--accent); }
 
-        .card:hover .card-arrow {
-            color: var(--accent);
-            transform: translate(2px, -2px);
-        }
-
-        .card-desc {
-            flex: 1;
+        .project-desc {
             color: var(--text-2);
             font-size: 0.9375rem;
             line-height: 1.7;
-            margin-bottom: 22px;
+            margin-bottom: 14px;
             text-wrap: pretty;
         }
 
-        .card .stat { margin: -8px 0 20px; }
+        .project .stat { margin-bottom: 8px; }
 
-        .card-foot {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            list-style: none;
-        }
-
-        .tags li {
-            font-family: var(--font-mono);
-            font-size: 0.6875rem;
-            letter-spacing: 0.02em;
-            padding: 4px 8px;
-            border: 1px solid var(--line);
-            border-radius: 5px;
-            color: var(--text-2);
-        }
-
-        .card-live {
-            position: relative;
-            z-index: 1;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 4px 0;
+        .tech {
             font-family: var(--font-mono);
             font-size: 0.71875rem;
-            letter-spacing: 0.04em;
-            color: var(--teal);
+            letter-spacing: 0.02em;
+            color: var(--text-3);
+        }
+
+        .project-live {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.875rem;
+            color: var(--text);
             text-decoration: none;
-            white-space: nowrap;
+            border-bottom: 1px solid var(--line-strong);
+            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
         }
 
-        .card-live::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: currentColor;
-        }
-
-        .card-live:hover {
-            text-decoration: underline;
-            text-underline-offset: 3px;
+        .project-live:hover {
+            color: var(--accent);
+            border-color: var(--accent);
         }
 
         .more { margin-top: 24px; }
 
         .more a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
             font-size: 0.875rem;
             color: var(--text-2);
             text-decoration: none;
-            transition: color var(--dur-fast) var(--ease);
+            border-bottom: 1px solid var(--line-strong);
+            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
         }
 
-        .more svg {
-            width: 15px;
-            height: 15px;
-            transition: transform var(--dur) var(--ease-out);
+        .more a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
         }
-
-        .more a:hover { color: var(--accent); }
-        .more a:hover svg { transform: translate(2px, -2px); }
 
         .minecraft { margin-top: 72px; }
 
@@ -821,7 +648,7 @@
         .plugin-row {
             position: relative;
             display: grid;
-            grid-template-columns: 200px minmax(0, 1fr) 16px;
+            grid-template-columns: 200px minmax(0, 1fr);
             gap: 24px;
             align-items: start;
             padding: 18px 12px;
@@ -890,38 +717,12 @@
 
         .stat a:hover { border-color: currentColor; }
 
-        .plugin-arrow {
-            width: 16px;
-            height: 16px;
-            margin-top: 4px;
-            color: var(--text-3);
-            opacity: 0;
-            transform: translate(-4px, 4px);
-            transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease-out), color var(--dur) var(--ease);
-        }
-
-        .plugin-row:hover .plugin-arrow {
-            opacity: 1;
-            transform: none;
-            color: var(--accent);
-        }
-
         .badge {
             font-family: var(--font-mono);
             font-size: 0.65625rem;
+            font-weight: 400;
             letter-spacing: 0.05em;
-            padding: 2px 7px;
-            border-radius: 4px;
-        }
-
-        .badge-open {
-            color: var(--teal);
-            background: var(--teal-soft);
-        }
-
-        .badge-paid {
-            color: var(--amber);
-            background: var(--amber-soft);
+            color: var(--text-3);
         }
 
         .contact-desc {
@@ -935,35 +736,21 @@
 
         .contact-links {
             display: flex;
-            gap: 12px;
+            gap: 12px 32px;
             flex-wrap: wrap;
+            font-size: 1.0625rem;
         }
 
         .contact-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            min-height: 48px;
-            padding: 0 20px;
-            font-size: 0.90625rem;
+            padding: 6px 0;
             text-decoration: none;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), translate var(--dur) var(--ease-out);
-        }
-
-        .contact-link svg {
-            width: 17px;
-            height: 17px;
-            flex-shrink: 0;
+            border-bottom: 1px solid var(--line-strong);
+            transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
         }
 
         .contact-link:hover {
-            border-color: var(--accent);
             color: var(--accent);
-            background: var(--accent-soft);
-            translate: 0 -1px;
+            border-color: var(--accent);
         }
 
         footer { border-top: 1px solid var(--line); }
@@ -995,7 +782,7 @@
             :root { --gutter: 28px; }
             .section { padding: 84px 0; }
             .about { grid-template-columns: 1fr; gap: 40px; }
-            .projects { grid-template-columns: 1fr; }
+            .project { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; }
             .stack li { grid-template-columns: 140px minmax(0, 1fr) auto; }
             .minecraft { margin-top: 56px; }
         }
@@ -1031,13 +818,12 @@
                 font-size: 0.9375rem;
             }
 
-            .nav-links a::after { display: none; }
             .nav-links a.is-active { color: var(--accent); }
 
+            .project { grid-template-columns: 1fr; gap: 18px; }
             .stack li { grid-template-columns: 1fr; gap: 6px; }
             .plugin-row { grid-template-columns: 1fr; gap: 6px; }
             .plugin-name { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; }
-            .plugin-arrow { display: none; }
         }
 
         @media (max-width: 480px) {
@@ -1048,8 +834,6 @@
             .section-intro { margin-top: -14px; }
             .actions { flex-direction: column; align-items: stretch; }
             .btn { justify-content: center; }
-            .card { padding: 22px 22px 20px; }
-            .card-foot { flex-direction: column; align-items: flex-start; }
             .facts div { grid-template-columns: 6.5rem 1fr; }
             footer .container { flex-direction: column; align-items: flex-start; gap: 6px; }
         }
@@ -1065,11 +849,6 @@
             }
         }
 
-        @media (hover: none) {
-            .card:hover,
-            .contact-link:hover { translate: none; }
-        }
-
         @media print {
             :root:not([data-theme="light"]) {
                 --bg: #ffffff;
@@ -1080,23 +859,18 @@
                 --line: #dddddd;
                 --line-strong: #bbbbbb;
                 --accent: #3e4bb0;
-                --teal: #1f6f61;
-                --amber: #875a07;
             }
 
             :root {
                 --surface: transparent;
                 --surface-hover: transparent;
-                --glow: transparent;
-                --grid: transparent;
             }
 
             body { background: #ffffff; }
-            .nav, .skip-link, .hero-bg, .actions { display: none; }
+            .nav, .skip-link, .actions { display: none; }
             .hero { min-height: auto; padding: 24px 0 40px; }
             .section { padding: 40px 0; }
-            .js .reveal, .hero .eyebrow, .hero h1, .hero .lede { opacity: 1; animation: none; }
-            .card, .plugin, .stack li { break-inside: avoid; }
+            .project, .plugin, .stack li { break-inside: avoid; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1108,8 +882,6 @@
                 transition-duration: 0.01ms !important;
                 transition-delay: 0ms !important;
             }
-
-            .js .reveal { opacity: 1; }
         }
     </style>
 </head>
@@ -1118,7 +890,7 @@
     <a class="skip-link" href="#about" data-i18n="skip">Skip to content</a>
 
     <header class="nav" id="nav">
-        <a href="#top" class="nav-logo" aria-label="Xyness, back to top" data-i18n-aria="aria.top">Xyness<span class="dot">.</span></a>
+        <a href="#top" class="nav-logo" aria-label="Xyness, back to top" data-i18n-aria="aria.top">Xyness</a>
         <div class="nav-right">
             <nav class="nav-links" id="nav-links" aria-label="Sections" data-i18n-aria="aria.nav">
                 <a href="#about" data-i18n="nav.about">about</a>
@@ -1155,9 +927,7 @@
     <main id="top">
 
         <section class="hero" id="hero">
-            <div class="hero-bg" aria-hidden="true"></div>
             <div class="container">
-                <p class="eyebrow" data-i18n="hero.eyebrow">Student in CS, big data and AI</p>
                 <h1 data-i18n="hero.title">I build the things I wanted to exist.</h1>
                 <p class="lede" data-i18n-html="hero.lede">
                     Most of what's on this page started as a tool for a server I run,
@@ -1168,9 +938,6 @@
                 <div class="actions">
                     <a href="#projects" class="btn btn-primary">
                         <span data-i18n="hero.cta1">See the projects</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
-                        </svg>
                     </a>
                     <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Get in touch</a>
                 </div>
@@ -1179,18 +946,13 @@
 
         <section class="section" id="about" aria-labelledby="about-title">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="index">01</span>
-                    <span class="kicker" data-i18n="kicker.about">about</span>
-                    <span class="rule"></span>
-                </div>
-                <h2 class="section-title reveal" id="about-title" style="--i: 1" data-i18n="about.title">The short version.</h2>
+                <h2 class="section-title" id="about-title" data-i18n="about.title">The short version.</h2>
                 <div class="about">
-                    <div class="prose reveal" style="--i: 2">
+                    <div class="prose">
                         <p data-i18n-html="about.p1">
                             I'm studying <strong>computer science, big data and AI</strong>,
                             with maths and statistics on the side. School covers the theory.
-                            The projects on this page are where I actually learn: by building
+                            The rest I learn on the projects on this page, by building
                             something, breaking it, and trying again.
                         </p>
                         <p data-i18n-html="about.p2">
@@ -1200,20 +962,20 @@
                             learned the hard way what happens when you don't.
                         </p>
                     </div>
-                    <dl class="facts" data-stagger>
-                        <div class="reveal">
+                    <dl class="facts">
+                        <div>
                             <dt data-i18n="fact.running">in production</dt>
                             <dd><a href="#minecraft" data-i18n="fact.running.v">about 700 Minecraft servers</a></dd>
                         </div>
-                        <div class="reveal">
+                        <div>
                             <dt data-i18n="fact.languages">speaks</dt>
                             <dd data-i18n="fact.languages.v">French, English, Spanish</dd>
                         </div>
-                        <div class="reveal">
+                        <div>
                             <dt data-i18n="fact.focus">focus</dt>
                             <dd data-i18n="fact.focus.v">Full-stack, data, security</dd>
                         </div>
-                        <div class="reveal">
+                        <div>
                             <dt>github</dt>
                             <dd><a href="https://github.com/Xyness" target="_blank" rel="noopener">@Xyness</a></dd>
                         </div>
@@ -1224,33 +986,28 @@
 
         <section class="section" id="stack" aria-labelledby="stack-title">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="index">02</span>
-                    <span class="kicker" data-i18n="kicker.stack">stack</span>
-                    <span class="rule"></span>
-                </div>
-                <h2 class="section-title reveal" id="stack-title" style="--i: 1" data-i18n="stack.title">What I work with.</h2>
-                <ul class="stack" data-stagger>
-                    <li class="reveal">
+                <h2 class="section-title" id="stack-title" data-i18n="stack.title">What I work with.</h2>
+                <ul class="stack">
+                    <li>
                         <span class="stack-label" data-i18n="stack.languages">Languages</span>
                         <span class="stack-items" data-i18n="stack.languages.v">Python, TypeScript, Rust, Java, SQL, Bash</span>
                     </li>
-                    <li class="reveal">
+                    <li>
                         <span class="stack-label" data-i18n="stack.backend">Backend</span>
                         <span class="stack-items" data-i18n="stack.backend.v">FastAPI, Node.js, Next.js, REST APIs</span>
                         <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#sentinel">Sentinel</a>, <a href="#gitpulse">GitPulse</a></span>
                     </li>
-                    <li class="reveal">
+                    <li>
                         <span class="stack-label" data-i18n="stack.data">Data &amp; AI</span>
                         <span class="stack-items" data-i18n="stack.data.v">Pandas, scikit-learn, Spark, Kafka, statistics</span>
                         <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#sentinel">Sentinel</a>, <a href="#xbans">XBans</a></span>
                     </li>
-                    <li class="reveal">
+                    <li>
                         <span class="stack-label" data-i18n="stack.infra">Infrastructure</span>
                         <span class="stack-items" data-i18n="stack.infra.v">Docker, Linux, Git, CI/CD, VPS and cloud</span>
                         <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#sentinel">Sentinel</a>, <a href="#sysaudit">SysAudit</a></span>
                     </li>
-                    <li class="reveal">
+                    <li>
                         <span class="stack-label" data-i18n="stack.security">Security</span>
                         <span class="stack-items" data-i18n="stack.security.v">Application security, server auditing, attack surface mapping</span>
                         <span class="stack-proof"><span data-i18n="stack.in">in</span> <a href="#phantom">Phantom</a>, <a href="#sysaudit">SysAudit</a></span>
@@ -1261,190 +1018,132 @@
 
         <section class="section" id="projects" aria-labelledby="projects-title">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="index">03</span>
-                    <span class="kicker" data-i18n="kicker.projects">projects</span>
-                    <span class="rule"></span>
-                </div>
-                <h2 class="section-title reveal" id="projects-title" style="--i: 1" data-i18n="projects.title">What I've built.</h2>
-                <p class="section-intro reveal" style="--i: 2" data-i18n="projects.intro">
+                <h2 class="section-title" id="projects-title" data-i18n="projects.title">What I've built.</h2>
+                <p class="section-intro" data-i18n="projects.intro">
                     Four I'd show first. Each one has a README that goes into the details.
                 </p>
 
-                <div class="projects" data-stagger>
-                    <article class="card reveal" id="sentinel">
-                        <img class="card-shot" src="img/sentinel.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-                        <div class="card-head">
-                            <h3 class="card-title"><a href="https://github.com/Xyness/Sentinel" target="_blank" rel="noopener">Sentinel</a></h3>
-                            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 17 17 7M7 7h10v10"/>
-                            </svg>
-                        </div>
-                        <p class="card-desc" data-i18n="proj.sentinel">
-                            Streaming anomaly detection on crypto trades: Kafka carries them,
-                            Spark turns them into per-minute features, an Isolation Forest flags
-                            what looks wrong. A simulator injects anomalies on purpose, so the
-                            detector gets measured rather than trusted.
-                        </p>
-                        <p class="stat" data-i18n="proj.sentinel.stat">CI runs the whole pipeline end to end</p>
-                        <div class="card-foot">
-                            <ul class="tags">
-                                <li>Kafka</li>
-                                <li>Spark</li>
-                                <li>Python</li>
-                                <li>Java</li>
-                                <li>Docker</li>
-                            </ul>
+                <div class="projects">
+                    <article class="project" id="sentinel">
+                        <img class="project-shot" src="img/sentinel.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+                        <div>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/Sentinel" target="_blank" rel="noopener">Sentinel</a></h3>
+                            <p class="project-desc" data-i18n="proj.sentinel">
+                                Streaming anomaly detection on crypto trades: Kafka carries them,
+                                Spark turns them into per-minute features, an Isolation Forest flags
+                                what looks wrong. A simulator injects anomalies on purpose, so the
+                                detector gets measured rather than trusted.
+                            </p>
+                            <p class="stat" data-i18n="proj.sentinel.stat">CI runs the whole pipeline end to end</p>
+                            <p class="tech">Kafka, Spark, Python, Java, Docker</p>
                         </div>
                     </article>
 
-                    <article class="card reveal" id="phantom">
-                        <img class="card-shot" src="img/phantom.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-                        <div class="card-head">
-                            <h3 class="card-title"><a href="https://github.com/Xyness/Phantom" target="_blank" rel="noopener">Phantom</a></h3>
-                            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 17 17 7M7 7h10v10"/>
-                            </svg>
-                        </div>
-                        <p class="card-desc" data-i18n="proj.phantom">
-                            Maps the attack surface of a host you're allowed to scan: open ports
-                            and what's behind them, DNS and subdomains, TLS and HTTP posture,
-                            files forgotten on a web root. The port scanner is its own Rust binary.
-                        </p>
-                        <p class="stat" data-i18n="proj.phantom.stat">338 Python tests and 8 Rust tests, all offline</p>
-                        <div class="card-foot">
-                            <ul class="tags">
-                                <li>Rust</li>
-                                <li>Python</li>
-                                <li>asyncio</li>
-                                <li>SQLite</li>
-                            </ul>
+                    <article class="project" id="phantom">
+                        <img class="project-shot" src="img/phantom.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+                        <div>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/Phantom" target="_blank" rel="noopener">Phantom</a></h3>
+                            <p class="project-desc" data-i18n="proj.phantom">
+                                Maps the attack surface of a host you're allowed to scan: open ports
+                                and what's behind them, DNS and subdomains, TLS and HTTP posture,
+                                files forgotten on a web root. The port scanner is its own Rust binary.
+                            </p>
+                            <p class="stat" data-i18n="proj.phantom.stat">338 Python tests and 8 Rust tests, all offline</p>
+                            <p class="tech">Rust, Python, asyncio, SQLite</p>
                         </div>
                     </article>
 
-                    <article class="card reveal" id="sysaudit">
-                        <img class="card-shot" src="img/sysaudit.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-                        <div class="card-head">
-                            <h3 class="card-title"><a href="https://github.com/Xyness/SysAudit" target="_blank" rel="noopener">SysAudit</a></h3>
-                            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 17 17 7M7 7h10v10"/>
-                            </svg>
-                        </div>
-                        <p class="card-desc" data-i18n="proj.sysaudit">
-                            A command-line security audit of the machine you're sitting at, on
-                            Linux, macOS or Windows. Out comes a score out of 100 and one
-                            self-contained HTML report, each finding with the commands that fix it.
-                        </p>
-                        <p class="stat" data-i18n="proj.sysaudit.stat">394 tests, CI on Linux, macOS and Windows</p>
-                        <div class="card-foot">
-                            <ul class="tags">
-                                <li>Python</li>
-                                <li>Typer</li>
-                                <li>Jinja</li>
-                                <li>OSV.dev</li>
-                            </ul>
+                    <article class="project" id="sysaudit">
+                        <img class="project-shot" src="img/sysaudit.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+                        <div>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/SysAudit" target="_blank" rel="noopener">SysAudit</a></h3>
+                            <p class="project-desc" data-i18n="proj.sysaudit">
+                                A command-line security audit of the machine you're sitting at, on
+                                Linux, macOS or Windows. Out comes a score out of 100 and one
+                                self-contained HTML report, each finding with the commands that fix it.
+                            </p>
+                            <p class="stat" data-i18n="proj.sysaudit.stat">394 tests, CI on Linux, macOS and Windows</p>
+                            <p class="tech">Python, Typer, Jinja, OSV.dev</p>
                         </div>
                     </article>
 
-                    <article class="card reveal" id="gitpulse">
-                        <img class="card-shot" src="img/gitpulse.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
-                        <div class="card-head">
-                            <h3 class="card-title"><a href="https://github.com/Xyness/GitPulse" target="_blank" rel="noopener">GitPulse</a></h3>
-                            <svg class="card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M7 17 17 7M7 7h10v10"/>
-                            </svg>
-                        </div>
-                        <p class="card-desc" data-i18n="proj.gitpulse">
-                            Type a GitHub username and the profile comes back as a constellation
-                            of repos, a clickable contribution heatmap, languages over the years
-                            and a Wrapped-style recap with its own URL. No login anywhere.
-                        </p>
-                        <div class="card-foot">
-                            <ul class="tags">
-                                <li>Next.js</li>
-                                <li>TypeScript</li>
-                                <li>D3</li>
-                                <li>Tailwind</li>
-                            </ul>
-                            <a class="card-live" href="https://git-pulse-virid.vercel.app" target="_blank" rel="noopener" aria-label="GitPulse, live demo" data-i18n-aria="aria.live">
-                                <span data-i18n="proj.live">live</span>
-                            </a>
+                    <article class="project" id="gitpulse">
+                        <img class="project-shot" src="img/gitpulse.webp" width="800" height="500" alt="" loading="lazy" decoding="async">
+                        <div>
+                            <h3 class="project-title"><a href="https://github.com/Xyness/GitPulse" target="_blank" rel="noopener">GitPulse</a></h3>
+                            <p class="project-desc" data-i18n="proj.gitpulse">
+                                Type a GitHub username and the profile comes back as a constellation
+                                of repos, a clickable contribution heatmap, languages over the years
+                                and a Wrapped-style recap with its own URL. No login anywhere.
+                            </p>
+                            <p class="tech">Next.js, TypeScript, D3, Tailwind</p>
+                            <a class="project-live" href="https://git-pulse-virid.vercel.app" target="_blank" rel="noopener" aria-label="GitPulse, live demo" data-i18n-aria="aria.live" data-i18n="proj.live">live demo</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="minecraft" id="minecraft">
-                    <div class="sub-head reveal">
+                    <div class="sub-head">
                         <h3 data-i18n="mc.title">Minecraft plugins</h3>
                         <span class="rule"></span>
                     </div>
-                    <p class="sub-intro reveal" style="--i: 1" data-i18n="mc.intro">
+                    <p class="sub-intro" data-i18n="mc.intro">
                         Two claim plugins and a framework with its own addons, written in Java
-                        and running on real servers, some open source and some paid. The corner
+                        and used on public servers, some open source and some paid. The corner
                         of programming I keep coming back to.
                     </p>
-                    <ul class="plugins" data-stagger>
-                        <li class="plugin reveal">
+                    <ul class="plugins">
+                        <li class="plugin">
                             <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/SimpleClaimSystem" target="_blank" rel="noopener">SimpleClaimSystem</a> <span class="badge badge-open" data-i18n="badge.open">open source</span></span>
+                                <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/SimpleClaimSystem" target="_blank" rel="noopener">SimpleClaimSystem</a> <span class="badge" data-i18n="badge.open">open source</span></span>
                                 <span class="plugin-body">
                                     <span class="plugin-desc" data-i18n="mc.scs">Chunk-based land protection: menus to claim, merge and sell territory, 30+ settings per claim, map integrations, an API for other plugins. 1.18+, Folia included.</span>
                                     <span class="stat" data-i18n-html="mc.scs.stats">100k+ downloads, <a href="https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435" target="_blank" rel="noopener">about 700 servers</a>, <a href="https://www.spigotmc.org/resources/115568/" target="_blank" rel="noopener">rated 4.9/5 on Spigot</a></span>
                                 </span>
-                                <svg class="plugin-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                             </div>
                         </li>
-                        <li class="plugin reveal">
+                        <li class="plugin">
                             <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/simpleclaimsystem2" target="_blank" rel="noopener">SimpleClaimSystem 2</a> <span class="badge badge-paid" data-i18n="badge.paid">paid</span></span>
+                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/simpleclaimsystem2" target="_blank" rel="noopener">SimpleClaimSystem 2</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
                                 <span class="plugin-desc" data-i18n="mc.scs2">The rewrite, for servers that outgrew a single permission list: roles per claim, 130+ permissions, 70+ protection flags, rent, an exportable audit log.</span>
-                                <svg class="plugin-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                             </div>
                         </li>
-                        <li class="plugin reveal">
+                        <li class="plugin">
                             <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/XCore" target="_blank" rel="noopener">XCore</a> <span class="badge badge-open" data-i18n="badge.open">open source</span></span>
+                                <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/XCore" target="_blank" rel="noopener">XCore</a> <span class="badge" data-i18n="badge.open">open source</span></span>
                                 <span class="plugin-desc" data-i18n="mc.xcore">The framework the other X plugins sit on: three cache layers, cross-server sync over Redis, an addon loader, GUIs described in YAML, a multi-currency economy, a web dashboard.</span>
-                                <svg class="plugin-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                             </div>
                         </li>
-                        <li class="plugin reveal" id="xbans">
+                        <li class="plugin" id="xbans">
                             <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xbans" target="_blank" rel="noopener">XBans</a> <span class="badge badge-paid" data-i18n="badge.paid">paid</span></span>
+                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xbans" target="_blank" rel="noopener">XBans</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
                                 <span class="plugin-desc" data-i18n="mc.xbans">Bans, mutes, warns and jails, plus ban waves. A Bayesian chat classifier trained in five languages reads through obfuscation, and alt detection weighs eleven signals.</span>
-                                <svg class="plugin-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                             </div>
                         </li>
-                        <li class="plugin reveal">
+                        <li class="plugin">
                             <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xauctionhouse" target="_blank" rel="noopener">XAuctionHouse</a> <span class="badge badge-paid" data-i18n="badge.paid">paid</span></span>
+                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xauctionhouse" target="_blank" rel="noopener">XAuctionHouse</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
                                 <span class="plugin-desc" data-i18n="mc.xah">Fixed-price listings and live auctions in any currency XCore knows, with snipe protection, tiered bids, search and price history.</span>
-                                <svg class="plugin-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                             </div>
                         </li>
-                        <li class="plugin reveal">
+                        <li class="plugin">
                             <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xlogin" target="_blank" rel="noopener">XLogin</a> <span class="badge badge-paid" data-i18n="badge.paid">paid</span></span>
+                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xlogin" target="_blank" rel="noopener">XLogin</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
                                 <span class="plugin-desc" data-i18n="mc.xlogin">Online mode decided per player: premium accounts connect with their skin and no password, everyone else registers. TOTP two-factor, sessions shared across servers, one jar for Velocity, BungeeCord and XCore.</span>
-                                <svg class="plugin-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                             </div>
                         </li>
-                        <li class="plugin reveal">
+                        <li class="plugin">
                             <div class="plugin-row">
-                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xantilag" target="_blank" rel="noopener">XAntiLag</a> <span class="badge badge-paid" data-i18n="badge.paid">paid</span></span>
+                                <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xantilag" target="_blank" rel="noopener">XAntiLag</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
                                 <span class="plugin-desc" data-i18n="mc.xantilag">Prevention rather than cleanup: per-chunk caps, mob and item stackers, redstone clock detection, and a TPS monitor that steps up optimisation as the server degrades and back down as it recovers.</span>
-                                <svg class="plugin-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
                             </div>
                         </li>
                     </ul>
                 </div>
 
-                <p class="more reveal">
+                <p class="more">
                     <a href="https://github.com/Xyness?tab=repositories" target="_blank" rel="noopener">
                         <span data-i18n="projects.more">The rest is on GitHub</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 17 17 7M7 7h10v10"/>
-                        </svg>
                     </a>
                 </p>
             </div>
@@ -1452,30 +1151,14 @@
 
         <section class="section" id="contact" aria-labelledby="contact-title">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="index">04</span>
-                    <span class="kicker" data-i18n="kicker.contact">contact</span>
-                    <span class="rule"></span>
-                </div>
-                <h2 class="section-title reveal" id="contact-title" style="--i: 1" data-i18n="contact.title">Say hi.</h2>
-                <p class="contact-desc reveal" style="--i: 2" data-i18n="contact.desc">
-                    Email is the easiest way to reach me. I read everything and reply to
+                <h2 class="section-title" id="contact-title" data-i18n="contact.title">How to reach me.</h2>
+                <p class="contact-desc" data-i18n="contact.desc">
+                    Email works best. I read everything and reply to
                     most of it: a project, a question, or just something you're working on.
                 </p>
-                <div class="contact-links reveal" style="--i: 3">
-                    <a href="mailto:xyness@icloud.com" class="contact-link">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2" y="4" width="20" height="16" rx="2"/>
-                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                        </svg>
-                        xyness@icloud.com
-                    </a>
-                    <a href="https://github.com/Xyness" target="_blank" rel="noopener" class="contact-link">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                        GitHub
-                    </a>
+                <div class="contact-links">
+                    <a href="mailto:xyness@icloud.com" class="contact-link">xyness@icloud.com</a>
+                    <a href="https://github.com/Xyness" target="_blank" rel="noopener" class="contact-link">GitHub</a>
                 </div>
             </div>
         </section>
@@ -1489,20 +1172,6 @@
         </div>
     </footer>
 
-    <script>
-        document.querySelectorAll('[data-stagger]').forEach(group => {
-            Array.from(group.children).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 6)));
-        });
-
-        const revealer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('is-visible');
-                revealer.unobserve(entry.target);
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-        document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
-    </script>
     <script>
         const I18N = {
             en: {},
@@ -1522,15 +1191,13 @@
                 "nav.projects": "projets",
                 "nav.contact": "contact",
 
-                "hero.eyebrow": "Étudiant en info, big data et IA",
                 "hero.title": "Je construis ce que je voulais voir exister.",
                 "hero.lede": "La plupart de ce qui est ici a commencé comme un outil pour un serveur que je gère, un script pour m'éviter une corvée, ou un prétexte pour apprendre quelque chose de nouveau. Et je suis allé au bout, parce que c'est moi qui m'en servais. L'un d'eux tourne aujourd'hui sur <a href=\"#minecraft\">environ 700 serveurs Minecraft</a>.",
                 "hero.cta1": "Voir les projets",
                 "hero.cta2": "Me contacter",
 
-                "kicker.about": "à propos",
                 "about.title": "La version courte.",
-                "about.p1": "J'étudie l'<strong>informatique, le big data et l'IA</strong>, avec des maths et des statistiques à côté. L'école couvre la théorie. Les projets de cette page sont là où j'apprends vraiment\u00a0: en construisant, en cassant, et en recommençant.",
+                "about.p1": "J'étudie l'<strong>informatique, le big data et l'IA</strong>, avec des maths et des statistiques à côté. L'école couvre la théorie. Le reste, je l'apprends sur les projets de cette page, en construisant, en cassant, et en recommençant.",
                 "about.p2": "Je mène un projet jusqu'au bout, du premier schéma d'architecture à la maintenance ennuyeuse qui suit. La <strong>sécurité</strong> occupe une bonne partie de mon attention, surtout parce que je fais tourner des serveurs et que j'ai appris à mes dépens ce qui arrive quand on la néglige.",
                 "fact.running": "en production",
                 "fact.running.v": "environ 700 serveurs Minecraft",
@@ -1539,7 +1206,6 @@
                 "fact.focus": "domaines",
                 "fact.focus.v": "Full-stack, data, sécurité",
 
-                "kicker.stack": "stack",
                 "stack.title": "Ce que j'utilise.",
                 "stack.languages": "Langages",
                 "stack.languages.v": "Python, TypeScript, Rust, Java, SQL, Bash",
@@ -1553,7 +1219,6 @@
                 "stack.security.v": "Sécurité applicative, audit de serveurs, cartographie de surface d'attaque",
                 "stack.in": "dans",
 
-                "kicker.projects": "projets",
                 "projects.title": "Ce que j'ai construit.",
                 "projects.intro": "Quatre à montrer en premier. Chacun a un README qui entre dans le détail.",
                 "projects.more": "Le reste est sur GitHub",
@@ -1564,10 +1229,10 @@
                 "proj.sysaudit": "Un audit de sécurité en ligne de commande de la machine devant vous, sous Linux, macOS ou Windows. En sortie, une note sur 100 et un seul rapport HTML autonome, chaque problème accompagné des commandes qui le corrigent.",
                 "proj.sysaudit.stat": "394 tests, CI sous Linux, macOS et Windows",
                 "proj.gitpulse": "Tapez un pseudo GitHub et le profil revient en constellation de dépôts, heatmap de contributions cliquable, langages au fil des années et récap façon Wrapped avec sa propre URL. Pas besoin de se connecter.",
-                "proj.live": "live",
+                "proj.live": "démo en ligne",
 
                 "mc.title": "Plugins Minecraft",
-                "mc.intro": "Deux plugins de protection de terrain et un framework avec ses propres addons, écrits en Java et en production sur de vrais serveurs, certains open source, d'autres payants. Le coin de la programmation où je reviens toujours.",
+                "mc.intro": "Deux plugins de protection de terrain et un framework avec ses propres addons, écrits en Java et utilisés sur des serveurs publics, certains open source, d'autres payants. Le coin de la programmation où je reviens toujours.",
                 "mc.scs": "Protection de terrain par chunk\u00a0: des menus pour revendiquer, fusionner et revendre, plus de 30 réglages par claim, intégration aux cartes, une API pour les autres plugins. 1.18+, Folia compris.",
                 "mc.scs.stats": "Plus de 100k téléchargements, <a href=\"https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435\" target=\"_blank\" rel=\"noopener\">environ 700 serveurs</a>, <a href=\"https://www.spigotmc.org/resources/115568/\" target=\"_blank\" rel=\"noopener\">noté 4,9/5 sur Spigot</a>",
                 "mc.scs2": "La réécriture, pour les serveurs qui ont dépassé le stade d'une seule liste de permissions\u00a0: rôles par claim, plus de 130 permissions, plus de 70 flags de protection, loyers, journal d'audit exportable.",
@@ -1579,9 +1244,8 @@
                 "badge.open": "open source",
                 "badge.paid": "payant",
 
-                "kicker.contact": "contact",
-                "contact.title": "Écrivez-moi.",
-                "contact.desc": "Le mail est le plus simple pour me joindre. Je lis tout et je réponds à la plupart\u00a0: un projet, une question, ou juste quelque chose sur quoi vous travaillez.",
+                "contact.title": "Pour me joindre.",
+                "contact.desc": "Le mail reste le plus rapide. Je lis tout et je réponds à la plupart\u00a0: un projet, une question, ou juste quelque chose sur quoi vous travaillez.",
 
                 "footer.source": "source"
             }
