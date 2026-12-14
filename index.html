@@ -32,7 +32,6 @@
                 if (!value && key === 'lang' && /^fr\b/i.test(navigator.language || '')) return 'fr';
                 return value;
             }
-            root.setAttribute('data-theme', pick('theme') === 'light' ? 'light' : 'dark');
             if (pick('lang') === 'fr') {
                 root.lang = 'fr';
                 root.classList.add('is-translating');
@@ -91,21 +90,6 @@
             --max: 1000px;
             --gutter: 40px;
             color-scheme: dark;
-        }
-
-        :root[data-theme="light"] {
-            --bg: #f9f9fb;
-            --bg-elev: #ffffff;
-            --surface: rgba(20, 24, 40, 0.03);
-            --surface-hover: rgba(20, 24, 40, 0.055);
-            --line: rgba(20, 24, 40, 0.1);
-            --line-strong: rgba(20, 24, 40, 0.22);
-            --text: #171a24;
-            --text-2: #565b6b;
-            --text-3: #6b6f7d;
-            --accent: #4f5dc2;
-            --accent-strong: #3e4bb0;
-            color-scheme: light;
         }
 
         html {
@@ -295,10 +279,6 @@
             width: 16px;
             height: 16px;
         }
-
-        .icon-moon,
-        :root[data-theme="light"] .icon-sun { display: none; }
-        :root[data-theme="light"] .icon-moon { display: block; }
 
         .menu-btn { display: none; }
         .menu-btn .icon-close,
@@ -850,7 +830,7 @@
         }
 
         @media print {
-            :root:not([data-theme="light"]) {
+            :root {
                 --bg: #ffffff;
                 --bg-elev: #ffffff;
                 --text: #111111;
@@ -903,15 +883,6 @@
                     <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
                     <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
                 </div>
-                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch theme" data-i18n-aria="aria.theme">
-                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-                    </svg>
-                </button>
                 <button type="button" id="menu-toggle" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" data-i18n-aria="aria.menu">
                     <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
                         <path d="M4 7h16M4 12h16M4 17h16"/>
@@ -1182,7 +1153,6 @@
                 "aria.top": "Xyness, retour en haut",
                 "aria.nav": "Sections",
                 "aria.lang": "Langue",
-                "aria.theme": "Changer de thème",
                 "aria.menu": "Menu",
                 "aria.live": "GitPulse, démo en ligne",
 
@@ -1255,8 +1225,6 @@
         const nav = document.getElementById('nav');
         const navLinks = document.getElementById('nav-links');
         const menuBtn = document.getElementById('menu-toggle');
-        const themeBtn = document.getElementById('theme-toggle');
-        const themeMeta = document.querySelector('meta[name="theme-color"]');
         const descMeta = document.querySelector('meta[name="description"]');
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -1281,19 +1249,6 @@
                 change();
             }
         }
-
-        function applyTheme(theme) {
-            root.setAttribute('data-theme', theme);
-            themeMeta.setAttribute('content', theme === 'light' ? '#f9f9fb' : '#0c0e14');
-        }
-
-        applyTheme(root.getAttribute('data-theme'));
-
-        themeBtn.addEventListener('click', () => {
-            const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-            swap(() => applyTheme(next));
-            store('xyness.theme', next);
-        });
 
         function applyLanguage(code) {
             const dict = I18N[code] || I18N.en;

@@ -18,9 +18,9 @@ second script, keyed by the `data-i18n` attributes. There is no English dictiona
 sync: it's read back from the page on load, and a French key that's missing shows up as a
 warning in the console.
 
-Theme and language are remembered in `localStorage`. `?lang=fr` and `?theme=light` take
-precedence, so a link can open the page in French whatever the visitor chose before. With
-nothing stored, a browser set to French gets French.
+The language is remembered in `localStorage`. `?lang=fr` takes precedence, so a link can open
+the page in French whatever the visitor chose before. With nothing stored, a browser set to
+French gets French. There is one theme, dark.
 
 The fonts are self-hosted WOFF2 files: Space Grotesk for headings, Inter for text, JetBrains Mono
 for labels. Their licences sit next to them in `fonts/`.
