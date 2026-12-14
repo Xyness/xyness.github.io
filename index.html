@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Xyness | Portfolio</title>
-    <meta name="description" content="Xyness, student in computer science, big data and AI. Tools, plugins and side projects, built because I wanted them to exist.">
+    <meta name="description" content="Portfolio of Xyness, a student in computer science, big data and AI. Security and data tools, and Minecraft plugins used on about 700 servers.">
     <meta name="theme-color" content="#0c0e14">
     <link rel="canonical" href="https://xyness.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Xyness | Portfolio">
-    <meta property="og:description" content="Student in computer science, big data and AI. Tools, plugins and side projects, built because I wanted them to exist.">
+    <meta property="og:description" content="Portfolio of Xyness, a student in computer science, big data and AI. Security and data tools, and Minecraft plugins used on about 700 servers.">
     <meta property="og:url" content="https://xyness.github.io/">
     <meta property="og:image" content="https://xyness.github.io/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Xyness: I build the things I wanted to exist.">
+    <meta property="og:image:alt" content="Xyness. I write tools and Minecraft plugins.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -298,10 +298,10 @@
         .hero h1 {
             font-family: var(--font-display);
             font-weight: 500;
-            font-size: clamp(2.25rem, 7vw, 5.125rem);
-            line-height: 1.02;
+            font-size: clamp(2.125rem, 6vw, 4.25rem);
+            line-height: 1.05;
             letter-spacing: -0.035em;
-            max-width: 13ch;
+            max-width: 17ch;
             text-wrap: balance;
             margin-bottom: 32px;
         }
@@ -899,12 +899,13 @@
 
         <section class="hero" id="hero">
             <div class="container">
-                <h1 data-i18n="hero.title">I build the things I wanted to exist.</h1>
+                <h1 data-i18n="hero.title">I'm Xyness. I write tools and Minecraft plugins.</h1>
                 <p class="lede" data-i18n-html="hero.lede">
-                    Most of what's on this page started as a tool for a server I run,
-                    a script to skip a chore, or an excuse to learn something new.
-                    Then it got finished, because I was the one using it. One of them
-                    now runs on <a href="#minecraft">about 700 Minecraft servers</a>.
+                    I'm a student in computer science, big data and AI. Most
+                    of the projects here began as something I needed for a
+                    server I run, and I kept working on them because I use
+                    them. One of my plugins is installed on <a
+                    href="#minecraft">about 700 Minecraft servers</a>.
                 </p>
                 <div class="actions">
                     <a href="#projects" class="btn btn-primary">
@@ -917,20 +918,22 @@
 
         <section class="section" id="about" aria-labelledby="about-title">
             <div class="container">
-                <h2 class="section-title" id="about-title" data-i18n="about.title">The short version.</h2>
+                <h2 class="section-title" id="about-title" data-i18n="about.title">About me</h2>
                 <div class="about">
                     <div class="prose">
                         <p data-i18n-html="about.p1">
-                            I'm studying <strong>computer science, big data and AI</strong>,
-                            with maths and statistics on the side. School covers the theory.
-                            The rest I learn on the projects on this page, by building
-                            something, breaking it, and trying again.
+                            I study computer science, big data and AI, with
+                            a fair amount of maths and statistics. Most of
+                            what I know about writing software comes from
+                            the projects below, which I started alongside my
+                            courses.
                         </p>
                         <p data-i18n-html="about.p2">
-                            I follow a project all the way through, from the first architecture
-                            sketch to the boring maintenance afterwards. <strong>Security</strong>
-                            gets a lot of my attention, mostly because I run servers and have
-                            learned the hard way what happens when you don't.
+                            I build my projects from start to finish and I
+                            keep maintaining them after release. I pay close
+                            attention to security because I run my own
+                            servers and I have had to deal with the problems
+                            that come when it is neglected.
                         </p>
                     </div>
                     <dl class="facts">
@@ -957,7 +960,7 @@
 
         <section class="section" id="stack" aria-labelledby="stack-title">
             <div class="container">
-                <h2 class="section-title" id="stack-title" data-i18n="stack.title">What I work with.</h2>
+                <h2 class="section-title" id="stack-title" data-i18n="stack.title">What I work with</h2>
                 <ul class="stack">
                     <li>
                         <span class="stack-label" data-i18n="stack.languages">Languages</span>
@@ -989,9 +992,10 @@
 
         <section class="section" id="projects" aria-labelledby="projects-title">
             <div class="container">
-                <h2 class="section-title" id="projects-title" data-i18n="projects.title">What I've built.</h2>
+                <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projects</h2>
                 <p class="section-intro" data-i18n="projects.intro">
-                    Four I'd show first. Each one has a README that goes into the details.
+                    These four are the ones I would show first. Each
+                    repository has a README with the details.
                 </p>
 
                 <div class="projects">
@@ -1000,12 +1004,14 @@
                         <div>
                             <h3 class="project-title"><a href="https://github.com/Xyness/Sentinel" target="_blank" rel="noopener">Sentinel</a></h3>
                             <p class="project-desc" data-i18n="proj.sentinel">
-                                Streaming anomaly detection on crypto trades: Kafka carries them,
-                                Spark turns them into per-minute features, an Isolation Forest flags
-                                what looks wrong. A simulator injects anomalies on purpose, so the
-                                detector gets measured rather than trusted.
+                                Detects anomalies in a stream of crypto
+                                trades. Kafka carries the trades, Spark
+                                computes features for each minute and an
+                                Isolation Forest flags the unusual ones. A
+                                simulator injects known anomalies so that
+                                the detector's accuracy can be measured.
                             </p>
-                            <p class="stat" data-i18n="proj.sentinel.stat">CI runs the whole pipeline end to end</p>
+                            <p class="stat" data-i18n="proj.sentinel.stat">The CI runs the full pipeline</p>
                             <p class="tech">Kafka, Spark, Python, Java, Docker</p>
                         </div>
                     </article>
@@ -1015,11 +1021,15 @@
                         <div>
                             <h3 class="project-title"><a href="https://github.com/Xyness/Phantom" target="_blank" rel="noopener">Phantom</a></h3>
                             <p class="project-desc" data-i18n="proj.phantom">
-                                Maps the attack surface of a host you're allowed to scan: open ports
-                                and what's behind them, DNS and subdomains, TLS and HTTP posture,
-                                files forgotten on a web root. The port scanner is its own Rust binary.
+                                Maps the attack surface of a host you are
+                                allowed to scan. It checks open ports and
+                                the services behind them, DNS records and
+                                subdomains, the TLS and HTTP configuration,
+                                and files left on the web root. The port
+                                scanner is a separate binary written in
+                                Rust.
                             </p>
-                            <p class="stat" data-i18n="proj.phantom.stat">338 Python tests and 8 Rust tests, all offline</p>
+                            <p class="stat" data-i18n="proj.phantom.stat">338 Python tests and 8 Rust tests, all run offline</p>
                             <p class="tech">Rust, Python, asyncio, SQLite</p>
                         </div>
                     </article>
@@ -1029,9 +1039,11 @@
                         <div>
                             <h3 class="project-title"><a href="https://github.com/Xyness/SysAudit" target="_blank" rel="noopener">SysAudit</a></h3>
                             <p class="project-desc" data-i18n="proj.sysaudit">
-                                A command-line security audit of the machine you're sitting at, on
-                                Linux, macOS or Windows. Out comes a score out of 100 and one
-                                self-contained HTML report, each finding with the commands that fix it.
+                                A command-line tool that audits the security
+                                of the machine it runs on, under Linux,
+                                macOS or Windows. It gives a score out of
+                                100 and a single HTML report in which each
+                                finding comes with the commands to fix it.
                             </p>
                             <p class="stat" data-i18n="proj.sysaudit.stat">394 tests, CI on Linux, macOS and Windows</p>
                             <p class="tech">Python, Typer, Jinja, OSV.dev</p>
@@ -1043,9 +1055,12 @@
                         <div>
                             <h3 class="project-title"><a href="https://github.com/Xyness/GitPulse" target="_blank" rel="noopener">GitPulse</a></h3>
                             <p class="project-desc" data-i18n="proj.gitpulse">
-                                Type a GitHub username and the profile comes back as a constellation
-                                of repos, a clickable contribution heatmap, languages over the years
-                                and a Wrapped-style recap with its own URL. No login anywhere.
+                                Enter a GitHub username to see the profile
+                                as a constellation of repositories, with a
+                                clickable contribution heatmap, the
+                                languages used over the years and a
+                                Wrapped-style recap that has its own URL. It
+                                works without logging in.
                             </p>
                             <p class="tech">Next.js, TypeScript, D3, Tailwind</p>
                             <a class="project-live" href="https://git-pulse-virid.vercel.app" target="_blank" rel="noopener" aria-label="GitPulse, live demo" data-i18n-aria="aria.live" data-i18n="proj.live">live demo</a>
@@ -1059,16 +1074,17 @@
                         <span class="rule"></span>
                     </div>
                     <p class="sub-intro" data-i18n="mc.intro">
-                        Two claim plugins and a framework with its own addons, written in Java
-                        and used on public servers, some open source and some paid. The corner
-                        of programming I keep coming back to.
+                        I write Minecraft plugins in Java. There are two
+                        land claim plugins and a framework with several
+                        addons built on it. Some are open source and the
+                        others are paid. They are used on public servers.
                     </p>
                     <ul class="plugins">
                         <li class="plugin">
                             <div class="plugin-row">
                                 <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/SimpleClaimSystem" target="_blank" rel="noopener">SimpleClaimSystem</a> <span class="badge" data-i18n="badge.open">open source</span></span>
                                 <span class="plugin-body">
-                                    <span class="plugin-desc" data-i18n="mc.scs">Chunk-based land protection: menus to claim, merge and sell territory, 30+ settings per claim, map integrations, an API for other plugins. 1.18+, Folia included.</span>
+                                    <span class="plugin-desc" data-i18n="mc.scs">Land protection based on chunks. Players claim, merge and sell land through menus, and each claim has more than 30 settings. It integrates with map plugins and has an API for other plugins. It supports Minecraft 1.18 and later, including Folia.</span>
                                     <span class="stat" data-i18n-html="mc.scs.stats">100k+ downloads, <a href="https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435" target="_blank" rel="noopener">about 700 servers</a>, <a href="https://www.spigotmc.org/resources/115568/" target="_blank" rel="noopener">rated 4.9/5 on Spigot</a></span>
                                 </span>
                             </div>
@@ -1076,37 +1092,37 @@
                         <li class="plugin">
                             <div class="plugin-row">
                                 <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/simpleclaimsystem2" target="_blank" rel="noopener">SimpleClaimSystem 2</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.scs2">The rewrite, for servers that outgrew a single permission list: roles per claim, 130+ permissions, 70+ protection flags, rent, an exportable audit log.</span>
+                                <span class="plugin-desc" data-i18n="mc.scs2">A rewrite for servers that need more than one permission list per claim. It adds roles for each claim, more than 130 permissions, more than 70 protection flags, renting, and an audit log that can be exported.</span>
                             </div>
                         </li>
                         <li class="plugin">
                             <div class="plugin-row">
                                 <span class="plugin-name"><a class="plugin-link" href="https://github.com/Xyness/XCore" target="_blank" rel="noopener">XCore</a> <span class="badge" data-i18n="badge.open">open source</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xcore">The framework the other X plugins sit on: three cache layers, cross-server sync over Redis, an addon loader, GUIs described in YAML, a multi-currency economy, a web dashboard.</span>
+                                <span class="plugin-desc" data-i18n="mc.xcore">The framework that my other X plugins depend on. It has three cache layers, synchronisation between servers through Redis, an addon loader, menus defined in YAML, an economy with several currencies and a web dashboard.</span>
                             </div>
                         </li>
                         <li class="plugin" id="xbans">
                             <div class="plugin-row">
                                 <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xbans" target="_blank" rel="noopener">XBans</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xbans">Bans, mutes, warns and jails, plus ban waves. A Bayesian chat classifier trained in five languages reads through obfuscation, and alt detection weighs eleven signals.</span>
+                                <span class="plugin-desc" data-i18n="mc.xbans">Handles bans, mutes, warnings, jails and ban waves. A Bayesian classifier trained on five languages analyses the chat, including obfuscated messages, and alt account detection combines eleven signals.</span>
                             </div>
                         </li>
                         <li class="plugin">
                             <div class="plugin-row">
                                 <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xauctionhouse" target="_blank" rel="noopener">XAuctionHouse</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xah">Fixed-price listings and live auctions in any currency XCore knows, with snipe protection, tiered bids, search and price history.</span>
+                                <span class="plugin-desc" data-i18n="mc.xah">Fixed-price listings and live auctions in any currency that XCore handles. It includes snipe protection, tiered bids, search and a price history.</span>
                             </div>
                         </li>
                         <li class="plugin">
                             <div class="plugin-row">
                                 <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xlogin" target="_blank" rel="noopener">XLogin</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xlogin">Online mode decided per player: premium accounts connect with their skin and no password, everyone else registers. TOTP two-factor, sessions shared across servers, one jar for Velocity, BungeeCord and XCore.</span>
+                                <span class="plugin-desc" data-i18n="mc.xlogin">Decides online mode for each player. Premium accounts log in with their skin and without a password, and other players register. It also has TOTP two-factor authentication and sessions shared between servers. A single jar works on Velocity, BungeeCord and XCore.</span>
                             </div>
                         </li>
                         <li class="plugin">
                             <div class="plugin-row">
                                 <span class="plugin-name"><a class="plugin-link" href="https://celestis.dev/plugins/xantilag" target="_blank" rel="noopener">XAntiLag</a> <span class="badge" data-i18n="badge.paid">paid</span></span>
-                                <span class="plugin-desc" data-i18n="mc.xantilag">Prevention rather than cleanup: per-chunk caps, mob and item stackers, redstone clock detection, and a TPS monitor that steps up optimisation as the server degrades and back down as it recovers.</span>
+                                <span class="plugin-desc" data-i18n="mc.xantilag">Limits lag before it builds up, with caps per chunk, mob and item stacking, and redstone clock detection. A TPS monitor applies stronger optimisations when the server slows down and removes them when it recovers.</span>
                             </div>
                         </li>
                     </ul>
@@ -1114,7 +1130,7 @@
 
                 <p class="more">
                     <a href="https://github.com/Xyness?tab=repositories" target="_blank" rel="noopener">
-                        <span data-i18n="projects.more">The rest is on GitHub</span>
+                        <span data-i18n="projects.more">My other repositories are on GitHub</span>
                     </a>
                 </p>
             </div>
@@ -1122,10 +1138,11 @@
 
         <section class="section" id="contact" aria-labelledby="contact-title">
             <div class="container">
-                <h2 class="section-title" id="contact-title" data-i18n="contact.title">How to reach me.</h2>
+                <h2 class="section-title" id="contact-title" data-i18n="contact.title">Contact</h2>
                 <p class="contact-desc" data-i18n="contact.desc">
-                    Email works best. I read everything and reply to
-                    most of it: a project, a question, or just something you're working on.
+                    The best way to reach me is by email. I read every
+                    message and answer most of them, whether you are writing
+                    about a project or with a question.
                 </p>
                 <div class="contact-links">
                     <a href="mailto:xyness@icloud.com" class="contact-link">xyness@icloud.com</a>
@@ -1148,7 +1165,7 @@
             en: {},
             fr: {
                 "meta.title": "Xyness | Portfolio",
-                "meta.desc": "Xyness, étudiant en informatique, big data et IA. Outils, plugins et projets perso, construits parce que je voulais qu'ils existent.",
+                "meta.desc": "Portfolio de Xyness, étudiant en informatique, big data et IA. Des outils de sécurité et de data, et des plugins Minecraft utilisés sur environ 700 serveurs.",
                 "skip": "Aller au contenu",
                 "aria.top": "Xyness, retour en haut",
                 "aria.nav": "Sections",
@@ -1161,14 +1178,14 @@
                 "nav.projects": "projets",
                 "nav.contact": "contact",
 
-                "hero.title": "Je construis ce que je voulais voir exister.",
-                "hero.lede": "La plupart de ce qui est ici a commencé comme un outil pour un serveur que je gère, un script pour m'éviter une corvée, ou un prétexte pour apprendre quelque chose de nouveau. Et je suis allé au bout, parce que c'est moi qui m'en servais. L'un d'eux tourne aujourd'hui sur <a href=\"#minecraft\">environ 700 serveurs Minecraft</a>.",
+                "hero.title": "Je suis Xyness. J'écris des outils et des plugins Minecraft.",
+                "hero.lede": "Je suis étudiant en informatique, big data et IA. La plupart des projets présentés ici sont nés d'un besoin sur un serveur que je gère, et j'ai continué à les développer parce que je m'en sers. L'un de mes plugins est installé sur <a href=\"#minecraft\">environ 700 serveurs Minecraft</a>.",
                 "hero.cta1": "Voir les projets",
                 "hero.cta2": "Me contacter",
 
-                "about.title": "La version courte.",
-                "about.p1": "J'étudie l'<strong>informatique, le big data et l'IA</strong>, avec des maths et des statistiques à côté. L'école couvre la théorie. Le reste, je l'apprends sur les projets de cette page, en construisant, en cassant, et en recommençant.",
-                "about.p2": "Je mène un projet jusqu'au bout, du premier schéma d'architecture à la maintenance ennuyeuse qui suit. La <strong>sécurité</strong> occupe une bonne partie de mon attention, surtout parce que je fais tourner des serveurs et que j'ai appris à mes dépens ce qui arrive quand on la néglige.",
+                "about.title": "À propos",
+                "about.p1": "J'étudie l'informatique, le big data et l'IA, avec pas mal de maths et de statistiques. La plus grande partie de ce que je sais faire en développement vient des projets ci-dessous, que j'ai commencés à côté des cours.",
+                "about.p2": "Je réalise mes projets du début à la fin et je continue à les maintenir après leur sortie. Je fais très attention à la sécurité, parce que j'administre mes propres serveurs et que j'ai déjà eu à gérer les problèmes qui arrivent quand elle est négligée.",
                 "fact.running": "en production",
                 "fact.running.v": "environ 700 serveurs Minecraft",
                 "fact.languages": "langues",
@@ -1176,7 +1193,7 @@
                 "fact.focus": "domaines",
                 "fact.focus.v": "Full-stack, data, sécurité",
 
-                "stack.title": "Ce que j'utilise.",
+                "stack.title": "Ce que j'utilise",
                 "stack.languages": "Langages",
                 "stack.languages.v": "Python, TypeScript, Rust, Java, SQL, Bash",
                 "stack.backend": "Backend",
@@ -1189,33 +1206,33 @@
                 "stack.security.v": "Sécurité applicative, audit de serveurs, cartographie de surface d'attaque",
                 "stack.in": "dans",
 
-                "projects.title": "Ce que j'ai construit.",
-                "projects.intro": "Quatre à montrer en premier. Chacun a un README qui entre dans le détail.",
-                "projects.more": "Le reste est sur GitHub",
-                "proj.sentinel": "Détection d'anomalies en streaming sur des trades crypto\u00a0: Kafka les transporte, Spark en tire des features par minute, un Isolation Forest signale ce qui cloche. Un simulateur injecte des anomalies exprès, pour mesurer le détecteur plutôt que lui faire confiance.",
-                "proj.sentinel.stat": "Tout le pipeline testé en CI, de bout en bout",
-                "proj.phantom": "Cartographie la surface d'attaque d'une machine que vous avez le droit de scanner\u00a0: ports ouverts et ce qui se cache derrière, DNS et sous-domaines, configuration TLS et HTTP, fichiers oubliés à la racine d'un site. Le scanner de ports est un binaire Rust à part.",
-                "proj.phantom.stat": "338 tests Python et 8 tests Rust, tous hors ligne",
-                "proj.sysaudit": "Un audit de sécurité en ligne de commande de la machine devant vous, sous Linux, macOS ou Windows. En sortie, une note sur 100 et un seul rapport HTML autonome, chaque problème accompagné des commandes qui le corrigent.",
+                "projects.title": "Projets",
+                "projects.intro": "Voici les quatre que je montrerais en premier. Le README de chaque dépôt donne les détails.",
+                "projects.more": "Mes autres dépôts sont sur GitHub",
+                "proj.sentinel": "Détecte les anomalies dans un flux de trades crypto. Kafka transporte les trades, Spark calcule des features pour chaque minute et un Isolation Forest signale ceux qui sortent de l'ordinaire. Un simulateur injecte des anomalies connues, ce qui permet de mesurer la précision du détecteur.",
+                "proj.sentinel.stat": "La CI exécute le pipeline complet",
+                "proj.phantom": "Cartographie la surface d'attaque d'une machine que vous avez le droit de scanner. Il examine les ports ouverts et les services derrière, les enregistrements DNS et les sous-domaines, la configuration TLS et HTTP, ainsi que les fichiers oubliés à la racine du site. Le scanner de ports est un binaire séparé, écrit en Rust.",
+                "proj.phantom.stat": "338 tests Python et 8 tests Rust, tous exécutés hors ligne",
+                "proj.sysaudit": "Un outil en ligne de commande qui audite la sécurité de la machine sur laquelle il tourne, sous Linux, macOS ou Windows. Il donne une note sur 100 et un rapport HTML en un seul fichier, où chaque problème est accompagné des commandes pour le corriger.",
                 "proj.sysaudit.stat": "394 tests, CI sous Linux, macOS et Windows",
-                "proj.gitpulse": "Tapez un pseudo GitHub et le profil revient en constellation de dépôts, heatmap de contributions cliquable, langages au fil des années et récap façon Wrapped avec sa propre URL. Pas besoin de se connecter.",
+                "proj.gitpulse": "Entrez un pseudo GitHub pour voir le profil sous forme de constellation de dépôts, avec une heatmap de contributions cliquable, les langages utilisés au fil des années et un récap façon Wrapped qui a sa propre URL. Aucune connexion n'est nécessaire.",
                 "proj.live": "démo en ligne",
 
                 "mc.title": "Plugins Minecraft",
-                "mc.intro": "Deux plugins de protection de terrain et un framework avec ses propres addons, écrits en Java et utilisés sur des serveurs publics, certains open source, d'autres payants. Le coin de la programmation où je reviens toujours.",
-                "mc.scs": "Protection de terrain par chunk\u00a0: des menus pour revendiquer, fusionner et revendre, plus de 30 réglages par claim, intégration aux cartes, une API pour les autres plugins. 1.18+, Folia compris.",
+                "mc.intro": "J'écris des plugins Minecraft en Java. Il y a deux plugins de protection de terrain et un framework sur lequel reposent plusieurs addons. Certains sont open source, les autres sont payants. Ils sont utilisés sur des serveurs publics.",
+                "mc.scs": "Protection de terrain par chunks. Les joueurs revendiquent, fusionnent et vendent leurs terrains depuis des menus, et chaque claim a plus de 30 réglages. Le plugin s'intègre aux plugins de carte et a une API pour les autres plugins. Il fonctionne à partir de Minecraft 1.18, y compris sur Folia.",
                 "mc.scs.stats": "Plus de 100k téléchargements, <a href=\"https://bstats.org/plugin/bukkit/SimpleClaimSystem/21435\" target=\"_blank\" rel=\"noopener\">environ 700 serveurs</a>, <a href=\"https://www.spigotmc.org/resources/115568/\" target=\"_blank\" rel=\"noopener\">noté 4,9/5 sur Spigot</a>",
-                "mc.scs2": "La réécriture, pour les serveurs qui ont dépassé le stade d'une seule liste de permissions\u00a0: rôles par claim, plus de 130 permissions, plus de 70 flags de protection, loyers, journal d'audit exportable.",
-                "mc.xcore": "Le framework sur lequel reposent les autres plugins X\u00a0: trois niveaux de cache, synchronisation inter-serveurs via Redis, chargeur d'addons, menus décrits en YAML, économie multi-devises, dashboard web.",
-                "mc.xbans": "Bans, mutes, avertissements et prisons, plus des vagues de bannissement. Un classifieur bayésien entraîné en cinq langues lit à travers l'obfuscation, et la détection de comptes multiples croise onze signaux.",
-                "mc.xah": "Ventes à prix fixe et enchères en direct dans n'importe quelle devise connue de XCore, avec protection anti-snipe, paliers d'enchère, recherche et historique des prix.",
-                "mc.xlogin": "Le mode online se décide joueur par joueur\u00a0: les comptes premium se connectent avec leur skin et sans mot de passe, les autres s'enregistrent. Double authentification TOTP, sessions partagées entre serveurs, un seul jar pour Velocity, BungeeCord et XCore.",
-                "mc.xantilag": "De la prévention plutôt que du nettoyage\u00a0: limites par chunk, stackers de mobs et d'items, détection des horloges redstone, et un moniteur TPS qui monte les niveaux d'optimisation quand le serveur s'essouffle et les redescend quand il récupère.",
+                "mc.scs2": "Une réécriture pour les serveurs à qui une seule liste de permissions par claim ne suffit plus. Elle ajoute des rôles par claim, plus de 130 permissions, plus de 70 flags de protection, la location, et un journal d'audit exportable.",
+                "mc.xcore": "Le framework dont dépendent mes autres plugins X. Il a trois niveaux de cache, la synchronisation entre serveurs via Redis, un chargeur d'addons, des menus définis en YAML, une économie à plusieurs devises et un dashboard web.",
+                "mc.xbans": "Gère les bans, les mutes, les avertissements, les prisons et les vagues de bannissement. Un classifieur bayésien entraîné sur cinq langues analyse le chat, y compris les messages obfusqués, et la détection des doubles comptes combine onze signaux.",
+                "mc.xah": "Ventes à prix fixe et enchères en direct dans toutes les devises gérées par XCore. Il inclut une protection anti-snipe, des paliers d'enchère, une recherche et un historique des prix.",
+                "mc.xlogin": "Décide du mode online joueur par joueur. Les comptes premium se connectent avec leur skin et sans mot de passe, les autres joueurs s'enregistrent. Il a aussi la double authentification TOTP et des sessions partagées entre serveurs. Un seul jar fonctionne sur Velocity, BungeeCord et XCore.",
+                "mc.xantilag": "Limite le lag avant qu'il ne s'installe, avec des plafonds par chunk, l'empilement des mobs et des items, et la détection des horloges redstone. Un moniteur de TPS applique des optimisations plus fortes quand le serveur ralentit et les retire quand il récupère.",
                 "badge.open": "open source",
                 "badge.paid": "payant",
 
-                "contact.title": "Pour me joindre.",
-                "contact.desc": "Le mail reste le plus rapide. Je lis tout et je réponds à la plupart\u00a0: un projet, une question, ou juste quelque chose sur quoi vous travaillez.",
+                "contact.title": "Contact",
+                "contact.desc": "Le mieux est de m'écrire par mail. Je lis tous les messages et je réponds à la plupart, que ce soit pour un projet ou pour une question.",
 
                 "footer.source": "source"
             }
